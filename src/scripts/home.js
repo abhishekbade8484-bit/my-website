@@ -35,7 +35,7 @@ function play() {
   gsap.from('.title .under', { autoAlpha: 0, duration: 1.4, delay: 1 });
 
   gsap.from('.docket', { rotateX: 38, rotateZ: -4, y: 160, scale: .9, transformOrigin: '50% 100%', ease: 'none', scrollTrigger: { trigger: '.file', start: 'top 80%', end: 'top 5%', scrub: .6 } });
-  $$('.office figure img,.poster>img').forEach((im) => gsap.fromTo(im, { scale: 1.16 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: im.parentElement, start: 'top bottom', end: 'bottom top', scrub: .6 } }));
+  $$('.plate img,.poster>img').forEach((im) => gsap.fromTo(im, { scale: 1.16 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: im.parentElement, start: 'top bottom', end: 'bottom top', scrub: .6 } }));
   $$('.matters li').forEach((li) => gsap.from(li, { autoAlpha: 0, x: -50, ease: 'none', scrollTrigger: { trigger: li, start: 'top 98%', end: 'top 78%', scrub: .5 } }));
 }
 gsap.matchMedia().add('(prefers-reduced-motion:no-preference)', play);
