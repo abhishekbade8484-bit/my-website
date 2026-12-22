@@ -12,7 +12,7 @@ for i in range(n):
             if os.path.exists(P+f'film/{q}/{i:02d}.webp'): os.remove(P+f'film/{q}/{i:02d}.webp')
         continue
     if os.path.exists(P+f'film/d/{i:02d}.webp') and '-f' not in sys.argv: continue
-    g=grade(Image.open(f),0,.75); g.save(P+f'film/d/{i:02d}.webp',quality=66,method=6); w=520; g.crop((640-w//2,0,640+w//2,720)).save(P+f'film/m/{i:02d}.webp',quality=62,method=6)
+    g=grade(Image.open(f),0,.75); g.save(P+f'film/d/{i:02d}.webp',quality=82,method=6); w=520; g.crop((640-w//2,0,640+w//2,720)).save(P+f'film/m/{i:02d}.webp',quality=78,method=6)
 def st(src,name):
     gain=.5 if name=='side' else 1
     if src and os.path.exists(src): grade(Image.open(src),0,.75,gain).resize((1440,810),Image.LANCZOS).save(P+f'img/film/{name}.webp',quality=74,method=6)

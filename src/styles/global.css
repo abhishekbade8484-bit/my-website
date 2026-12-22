@@ -54,7 +54,7 @@ section,main{position:relative;overflow-x:clip}.sec{padding-block:var(--gap)}
 .ask-row{display:flex;background:rgb(12 8 6/.78);border:1.5px solid rgb(246 234 214/.55);border-radius:3px;padding:.4rem}
 .ask select{flex:1;min-width:0;border:0;background:transparent;padding:.4rem .9rem;min-height:3.35rem;cursor:pointer;font-size:1.15em}.ask option{background:var(--umber);color:var(--ivory)}
 .bar-t{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--sun);transform-origin:left;transform:scaleX(0)}
-@media(max-width:860px){.stage::after{background:linear-gradient(0deg,rgb(12 8 6/.95),rgb(12 8 6/.6) 34%,transparent 66%)}.title h1{white-space:normal;font-size:clamp(3.9rem,22vw,9rem);line-height:.82}.title .under{display:block}.title .under .actions{margin-top:1.4rem}.shot{padding-bottom:6.8rem}.play .film{height:480vh}.line p{max-width:9ch;font-size:clamp(2.8rem,13vw,5rem)}.bar-t{bottom:4.6rem}}
+@media(max-width:860px){.stage::after{background:linear-gradient(0deg,rgb(12 8 6/.95),rgb(12 8 6/.6) 34%,transparent 66%)}.title h1{white-space:normal;font-size:clamp(3.6rem,20.8vw,9rem);line-height:.82}.title .under{display:block}.title .under .actions{margin-top:1.4rem}.shot{padding-bottom:6.8rem}.play .film{height:480vh}.line p{max-width:9ch;font-size:clamp(2.8rem,13vw,5rem)}.bar-t{bottom:4.6rem}}
 @media(max-width:480px){.ask-row{flex-direction:column}.ask select{flex:none;width:100%}.title .actions .alt{display:none}}
 
 /* matters: a wall of scenes */
