@@ -6,16 +6,17 @@ import { matters } from '../../data/matters.js';
 import { site, wa } from '../../data/site.js';
 export const getStaticPaths = () => matters.map((m) => ({ params: { slug: m.slug }, props: { m } }));
 const { m } = Astro.props;
+const bg = { 'criminal-bail': 'doors', 'property-civil': 'side', 'family-divorce': 'hall', 'cheque-bounce': 'pan', consumer: 'scales', 'employment-contracts': 'corridor' }[m.slug];
 const path = `/practice/${m.slug}/`, link = wa(`Hello Advocate Bade, I would like to discuss a matter.\nMatter: ${m.short}`);
 const schema = [{ '@type': 'Service', name: m.title, serviceType: m.short, description: m.desc, url: new URL(path, Astro.site).href, provider: { '@id': new URL('/#office', Astro.site).href }, areaServed: { '@type': 'City', name: 'Pune' } }];
 const when = new Date(site.reviewed).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
 <Base title={m.metaTitle} desc={m.desc} schema={schema} crumbs={[[m.short, path]]} waLink={link}>
-  <section class="page-top"><div class="wrap">
+  <section class="page-top" style={`--bg:url(/img/film/${bg}.webp)`}><div class="wrap">
     <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/">Home</a></li><li aria-current="page">{m.short}</li></ol></nav>
     <h1>{m.title}</h1><p class="answer">{m.answer}</p>
     <div class="actions"><a class="btn" href={link} target="_blank" rel="noopener"><Icon n="chat" />WhatsApp the office</a><a class="btn alt" href={`tel:${site.phone}`}><Icon n="call" />Call {site.phoneShown}</a></div>
-  </div></section><div class="tape" aria-hidden="true"></div>
+  </div></section>
   <section class="sec"><div class="wrap body-grid">
     <article class="prose">
       {m.sections.map(([h, pts]) => <><h2>{h}</h2><ul class="pts">{pts.map((p) => <li set:html={p} />)}</ul></>)}

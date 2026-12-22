@@ -1,2 +1,6 @@
 .claude
 .env*
+
+/film
+DESIGN.md
+PRODUCT.md

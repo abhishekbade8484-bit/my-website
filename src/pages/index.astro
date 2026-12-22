@@ -15,24 +15,24 @@ const faqs = [
 ];
 const schema = matters.map((m) => ({ '@type': 'Service', name: m.short, serviceType: m.short, url: new URL(`/practice/${m.slug}/`, Astro.site).href, provider: { '@id': new URL('/#office', Astro.site).href }, areaServed: 'Pune' }));
 ---
-<Base title="Advocate Abhishek Bade, Pune | District Court and High Court" desc="Advocate Abhishek Bade appears before the District and Sessions Court, Pune and the Bombay High Court. Prepare your case file, then call or WhatsApp the office." schema={schema} alt={{ en: '/', mr: '/mr/' }}>
-  <section class="hero"><div class="hero-stick">
-    <img class="face" src="/img/portrait.webp" srcset="/img/portrait-640.webp 640w, /img/portrait.webp 1134w" sizes="(max-width:860px) 88vw, 50vw" width="1134" height="1239" alt="Advocate Abhishek Bade in court dress" fetchpriority="high" />
-    <div class="wrap hero-copy">
-      <h1><span>Abhishek</span> <span>Bade</span> <span class="role">Advocate in Pune</span></h1>
-      <div class="hero-act">
-        <p class="courts">District and Sessions Court, Pune, and the Bombay High Court.</p>
-        <form class="ask" action="/#case-file" method="get"><label for="hm">What do you need help with?</label>
-          <div class="ask-row"><select id="hm" name="matter">{matters.map((m) => <option value={m.slug}>{m.says}</option>)}</select><button class="btn" type="submit">Prepare my file</button></div></form>
-        <p class="direct">Urgent? <a href={`tel:${site.phone}`}>Call {site.phoneShown}</a></p>
-      </div>
-    </div>
+<Base title="Advocate Abhishek Bade, Pune | District Court and High Court" desc="Advocate Abhishek Bade appears before the District and Sessions Court, Pune and the Bombay High Court. Prepare your case file, then call or WhatsApp the office." schema={schema} alt={{ en: '/', mr: '/mr/' }} poster>
+  <section class="film"><div class="stage">
+    <picture><source media="(max-aspect-ratio:1/1)" srcset="/film/m/00.webp" /><img src="/film/d/00.webp" alt="" width="1280" height="720" fetchpriority="high" /></picture>
+    <div class="shot title"><h1>Abhishek Bade</h1>
+      <div class="under"><p>Advocate in Pune. District and Sessions Court, Pune, and the Bombay High Court.</p>
+        <div class="actions"><a class="btn" href="#case-file">Prepare your case file</a><a class="btn alt" href={`tel:${site.phone}`}><Icon n="call" />{site.phoneShown}</a></div></div></div>
+    <div class="shot line"><p>The walk to court can feel long.</p></div>
+    <div class="shot line r"><p>Know where you stand before the doors open.</p></div>
+    <div class="shot end"><form class="ask" action="/#case-file" method="get"><label for="hm">What do you need help with?</label>
+      <div class="ask-row"><select id="hm" name="matter">{matters.map((m) => <option value={m.slug}>{m.says}</option>)}</select><button class="btn" type="submit">Prepare my file</button></div></form></div>
+    <i class="bar-t" aria-hidden="true"></i>
   </div></section>
 
-  <section class="sec" id="matters"><div class="wrap">
-    <div class="matters-head"><h2>Start with what happened</h2><p class="lede">You do not need the legal name for it. Choose the line closest to your situation to see your next step, time limits and papers.</p></div>
-    <ul class="matters">{matters.map((m) => <li><a href={`/practice/${m.slug}/`}><q>{m.says}</q><span>{m.short}</span></a></li>)}</ul>
-  </div></section>
+  <section class="scenes sec" id="matters">
+    <div class="bg" aria-hidden="true">{['corridor', 'side', 'hall', 'pan', 'scales', 'doors'].map((n, i) => <img src={`/img/film/${n}.webp`} class={i ? '' : 'on'} alt="" loading="lazy" width="1280" height="720" />)}</div>
+    <div class="wrap"><div class="matters-head"><h2>Start with what happened</h2><p class="lede">You do not need the legal name for it. Choose the line closest to your situation.</p></div>
+    <ul class="matters">{matters.map((m) => <li><a href={`/practice/${m.slug}/`}><q>{m.says}</q><span>{m.short}</span></a></li>)}</ul></div>
+  </section>
 
   <CaseFile />
 
@@ -45,8 +45,6 @@ const schema = matters.map((m) => ({ '@type': 'Service', name: m.short, serviceT
         <li><h3>You hear the options</h3><p>What can be done, in which court, what it involves and what it may cost. Then you decide.</p></li>
       </ul></div>
   </div></section>
-
-  <div class="tape" aria-hidden="true"></div>
   <section class="codes sec" id="ipc-to-bns"><div class="wrap">
     <h2>Old section, new number</h2>
     <p class="lede" style="margin-top:1.25rem">On 1 July 2024 the IPC became the BNS and the CrPC became the BNSS. Look up the section written on your papers.</p>
@@ -54,13 +52,11 @@ const schema = matters.map((m) => ({ '@type': 'Service', name: m.short, serviceT
     <p><a href="/ipc-to-bns/">See the full list of common sections</a></p>
   </div></section>
 
-  <section class="sec"><div class="wrap about">
-    <figure><img src="/img/supreme-court.webp" width="720" height="900" loading="lazy" alt="Advocate Abhishek Bade on the steps of the Supreme Court of India, New Delhi" /><figcaption>At the Supreme Court of India, New Delhi</figcaption></figure>
-    <div><h2>An advocate you can reach</h2>
-      <p class="lede">Abhishek Bade practises from Revenue Colony, Pune. He appears before the District and Sessions Court, Pune and the Bombay High Court in criminal, civil, family and commercial matters.</p>
-      <a class="btn alt" href="/about/">About Abhishek Bade</a></div>
-  </div></section>
+  <section class="poster"><img src="/img/poster.webp" width="1600" height="900" loading="lazy" alt="Portrait of Advocate Abhishek Bade in court dress" />
+    <div class="wrap"><h2>An advocate you can reach</h2>
+      <p class="lede">Abhishek Bade practises from Revenue Colony, Pune. He appears before the District and Sessions Court, Pune and the Bombay High Court.</p>
+      <a class="btn" href="/about/">About Abhishek Bade</a></div></section>
 
-  <section class="sec" style="padding-top:0"><div class="wrap faq"><h2>Before you call</h2><Faq items={faqs} /></div></section>
+  <section class="sec"><div class="wrap faq"><h2>Before you call</h2><Faq items={faqs} /></div></section>
 </Base>
 <script>import '../scripts/home.js';</script>

@@ -1,12 +1,13 @@
 # Design
 
-**Idea:** the red cotton tape tied round Indian case files. It loops round the portrait in 3D, and scrolling pulls it straight. The same tape ties the visitor's own case file and divides sections.
+**Idea:** the walk to court, as one film shot. Scrolling moves the camera down a dark Gothic corridor cut by low sun, through opening doors, to brass scales standing in window light. The visitor then prepares their own file under a lamp.
 
-- **Colour:** sky `#b4dfe8`, pale sky `#e4f3f6`, sandstone `#8f3527`, tape `#cf2229`, ink `#1b1013`. The sky and sandstone come from the photos.
-- **Type:** Anek Latin (wide and heavy for headings, normal width for text) and Anek Devanagari for Marathi. Self-hosted.
-- **Motion:** one main moment (`src/scripts/tape.js`), a tied bow, and scroll-linked reveals in `src/scripts/home.js`. All of it is still when the visitor asks for reduced motion.
-- **Layout:** ruled lists rather than cards. No labels above headings, no gradient text, no icons used as decoration.
-- **Copy:** plain words, no superlatives, results, testimonials or offers, because Bar Council rules restrict advertising by advocates.
+- **Film:** 80 ray-traced frames in `public/film/d` (wide) and `public/film/m` (phone), played by `src/scripts/home.js`. The set is imagined; it does not depict a real court and must not be described as one. Rebuild it with `film/scene.py`, `film/grade.py` and `film/pack.py`.
+- **Colour:** night `#0c0806`, umber `#2a1c12`, ivory `#f6ead6`, sun `#f3ab4c`, paper `#f1e4cc`. All taken from the footage. The only light surfaces are sheets of paper.
+- **Type:** Rozha One for titles in English and Marathi. Anek Latin and Anek Devanagari for text.
+- **Photographs:** real photos of the advocate, colour graded only. His face and the places in the pictures are not altered. The portrait stands in front of a blurred frame of the set.
+- **Motion:** the film, the case file rising into view, the "Ready" stamp, and slow camera pushes on photos. With reduced motion the page shows still pictures.
+- **Avoid:** cards in rows, small labels above headings, gradient text, gavels, superlatives, results, testimonials and offers.
 
 ## Where to edit
 

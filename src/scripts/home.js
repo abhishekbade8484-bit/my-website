@@ -1,30 +1,45 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
-const mm = gsap.matchMedia(), stick = document.querySelector('.hero-stick'), img = document.querySelector('.face');
-const bow = () => { const k = document.getElementById('docket'), t = gsap.timeline({ paused: true });
-  gsap.set('.bow .t1,.bow .t2', { strokeDasharray: 1, strokeDashoffset: 1 }); gsap.set('.bow rect', { scale: 0, transformOrigin: '50% 50%' });
-  t.to('.bow .t1', { strokeDashoffset: 0, duration: .6, stagger: .12, ease: 'power3.inOut' }).to('.bow rect', { scale: 1, duration: .3, ease: 'power3.out' }, '-=.25').to('.bow .t2', { strokeDashoffset: 0, duration: .35, ease: 'power2.out' }, '-=.15');
-  k.addEventListener('tie', (e) => (e.detail ? t.play() : t.reverse())); if (k.classList.contains('done')) t.play(); };
+const $ = (s) => document.querySelector(s), $$ = (s) => gsap.utils.toArray(s);
+const COUNT = 80, film = $('.film'), stage = $('.stage');
 
-async function hero(still) {
-  if (!img.complete) await new Promise((ok) => img.addEventListener('load', ok, { once: true }));
-  const { mountTape } = await import('./tape.js'); const k = mountTape(stick, img, still); if (!k) return;
-  if (still) return k.draw();
-  const { S, draw } = k; let live = true, last = 0;
-  new IntersectionObserver(([e]) => (live = e.isIntersecting)).observe(stick);
-  gsap.to(S, { drawn: 1, duration: 2.1, ease: 'power2.inOut' });
-  const desk = innerWidth > 860;
-  gsap.to(S, { pull: 1, ease: 'none', scrollTrigger: { trigger: '.hero', start: desk ? 'top top' : 'top -8%', end: desk ? 'bottom bottom' : 'bottom 45%', scrub: .6 } });
-  if (matchMedia('(hover:hover)').matches) { const x = gsap.quickTo(S, 'mx', { duration: .9, ease: 'power3' }), y = gsap.quickTo(S, 'my', { duration: .9, ease: 'power3' }); stick.addEventListener('pointermove', (e) => { x(e.clientX / innerWidth * 2 - 1); y(1 - e.clientY / innerHeight * 2); }); }
-  gsap.ticker.add((t) => { if (!live || document.hidden || t - last < 1 / 61) return; last = t; S.t = t; draw(); });
+function play() {
+  document.documentElement.classList.add('play'); film.classList.add('on');
+  const dir = innerWidth / innerHeight < 1 ? 'm' : 'd', cv = document.createElement('canvas'), g = cv.getContext('2d');
+  cv.setAttribute('aria-hidden', 'true'); stage.prepend(cv); stage.querySelector('picture').after(cv);
+  const fr = Array(COUNT), S = { f: 0 }; let shown = '';
+  const near = (i) => { for (let d = 0; d < COUNT; d++) { if (fr[i - d]) return i - d; if (fr[i + d]) return i + d; } return -1; };
+  function draw(force) {
+    const a = Math.floor(S.f), t = S.f - a, i = near(a), j = fr[a] && fr[a + 1] ? a + 1 : -1, key = i + '|' + j + '|' + t.toFixed(2);
+    if (i < 0 || (key === shown && !force)) return; shown = key;
+    const im = fr[i], s = Math.max(cv.width / im.width, cv.height / im.height), w = im.width * s, h = im.height * s, x = (cv.width - w) / 2, y = (cv.height - h) / 2;
+    g.globalAlpha = 1; g.drawImage(im, x, y, w, h); if (j > 0 && t > .02) { g.globalAlpha = t; g.drawImage(fr[j], x, y, w, h); }
+  }
+  const size = () => { const r = Math.min(devicePixelRatio, 1.5); cv.width = stage.clientWidth * r; cv.height = stage.clientHeight * r; draw(true); };
+  new ResizeObserver(size).observe(stage);
+  // Coarse frames first, so the film can be scrubbed long before everything has arrived.
+  const order = []; for (const st of [16, 8, 4, 2, 1]) for (let i = 0; i < COUNT; i += st) if (!order.includes(i)) order.push(i);
+  order.splice(1, 0, ...order.splice(order.indexOf(COUNT - 1), 1));
+  const next = async () => { const i = order.shift(); if (i === undefined) return; try { const im = new Image(); im.src = `/film/${dir}/${String(i).padStart(2, '0')}.webp`; await im.decode(); fr[i] = im; draw(true); } catch {} next(); };
+  for (let k = 0; k < 6; k++) next();
+
+  const [l1, l2] = $$('.line');
+  const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: film, start: 'top top', end: 'bottom bottom', scrub: .8 } });
+  tl.to(S, { f: COUNT - 1, duration: 100, onUpdate: () => draw() }, 0).to('.bar-t', { scaleX: 1, duration: 100 }, 0)
+    .to('.title', { autoAlpha: 0, yPercent: -14, duration: 10, ease: 'power1.in' }, 5)
+    .fromTo(l1, { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 7 }, 18).to(l1, { autoAlpha: 0, y: -40, duration: 6 }, 32)
+    .fromTo(l2, { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 7 }, 42).to(l2, { autoAlpha: 0, y: -40, duration: 6 }, 58)
+    .fromTo('.end', { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 7 }, 88);
+  gsap.from('.title h1', { autoAlpha: 0, scale: 1.08, letterSpacing: '.03em', transformOrigin: '0 100%', duration: 2.2, ease: 'expo.out', delay: .15 });
+  gsap.from('.title .under', { autoAlpha: 0, duration: 1.4, delay: 1 });
+
+  gsap.from('.docket', { rotateX: 38, rotateZ: -4, y: 160, scale: .9, transformOrigin: '50% 100%', ease: 'none', scrollTrigger: { trigger: '.file', start: 'top 80%', end: 'top 5%', scrub: .6 } });
+  $$('.office figure img,.poster>img').forEach((im) => gsap.fromTo(im, { scale: 1.16 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: im.parentElement, start: 'top bottom', end: 'bottom top', scrub: .6 } }));
+  $$('.matters li').forEach((li) => gsap.from(li, { autoAlpha: 0, x: -50, ease: 'none', scrollTrigger: { trigger: li, start: 'top 98%', end: 'top 78%', scrub: .5 } }));
 }
-const idle = window.requestIdleCallback || ((f) => setTimeout(f, 200));
-mm.add('(prefers-reduced-motion:reduce)', () => { idle(() => hero(true)); });
-mm.add('(prefers-reduced-motion:no-preference)', () => {
-  idle(() => hero(false)); bow();
-  gsap.from('.docket', { rotate: -3, y: 70, ease: 'none', scrollTrigger: { trigger: '.file', start: 'top 85%', end: 'top 15%', scrub: .5 } });
-  gsap.fromTo('.office figure', { clipPath: 'inset(14% 18% 14% 18%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'none', scrollTrigger: { trigger: '.office', start: 'top 95%', end: 'top 25%', scrub: .5 } });
-  gsap.fromTo('.office img', { scale: 1.18 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.office', start: 'top bottom', end: 'bottom top', scrub: .5 } });
-  gsap.utils.toArray('.tape').forEach((t) => gsap.from(t, { scaleX: 0, ease: 'none', scrollTrigger: { trigger: t, start: 'top 98%', end: 'top 45%', scrub: .4 } }));
-});
+gsap.matchMedia().add('(prefers-reduced-motion:no-preference)', play);
+
+const bg = $$('.scenes .bg img');
+$$('.matters a').forEach((a, i) => { const on = () => bg.forEach((b, j) => b.classList.toggle('on', i === j)); a.addEventListener('pointerenter', on); a.addEventListener('focus', on);
+  if (matchMedia('(hover:none)').matches) new IntersectionObserver(([e]) => e.isIntersecting && on(), { rootMargin: '-45% 0px -45% 0px' }).observe(a); });
