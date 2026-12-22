@@ -1,0 +1,5 @@
+---
+import Icon from './Icon.astro';
+const { items } = Astro.props;
+---
+<div>{items.map(([q, a]) => <details class="f"><summary><h3 style="font-size:inherit;letter-spacing:0;font-weight:inherit;font-stretch:100%;line-height:inherit">{q}</h3><Icon n="plus" /></summary><p>{a}</p></details>)}</div>

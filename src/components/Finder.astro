@@ -1,0 +1,26 @@
+---
+const { full = false } = Astro.props;
+---
+<div class="finder">
+  <label for="sec">Old section number, or a word such as “cheating” or “bail”</label>
+  <input id="sec" type="search" autocomplete="off" placeholder="420" aria-describedby="hitnote" />
+  <p id="hitnote" class="sr" aria-live="polite"></p>
+  <div class="hits"></div>
+</div>
+<script>
+  import { all } from '../data/codes.js';
+  const inp = document.querySelector<HTMLInputElement>('#sec')!, box = document.querySelector('.hits')!, note = document.querySelector('#hitnote')!;
+  const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>';
+  const row = (r: any) => `<div class="hit"><s><span class="sr">Old section </span>${r.code} ${r.o}</s>${arrow}<b>${r.n ? r.to + ' ' + r.n : 'Not retained'}</b><p>${r.s}</p></div>`;
+  function show(v: string) {
+    const q = v.trim().toLowerCase(), num = q.replace(/^(ipc|crpc|section|sec\.?|s\.)\s*/g, '').replace(/\s+/g, '');
+    let r: any[];
+    if (!q) r = all.filter((x) => ['420', '498A', '438'].includes(x.o));
+    else if (/^\d/.test(num)) { r = all.filter((x) => x.o.toLowerCase() === num); if (!r.length) r = all.filter((x) => x.o.toLowerCase().startsWith(num)); }
+    else r = all.filter((x) => (x.s + ' ' + x.k).toLowerCase().includes(q));
+    if (/^crpc/.test(q)) r = r.filter((x) => x.code === 'CrPC'); else if (/^ipc/.test(q)) r = r.filter((x) => x.code === 'IPC');
+    box.innerHTML = r.length ? r.slice(0, 6).map(row).join('') : '<p>That section is not in this short list. It covers the sections people ask about most. Send the number to the office on WhatsApp to have it checked.</p>';
+    note.textContent = q ? `${r.length} result${r.length === 1 ? '' : 's'}` : '';
+  }
+  inp.addEventListener('input', () => show(inp.value)); show('');
+</script>

@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Faq from '../../components/Faq.astro';
+import { matters } from '../../data/matters.js';
+import { site, wa } from '../../data/site.js';
+const link = wa('नमस्कार वकील साहेब, मला एका कायदेशीर बाबीसंदर्भात बोलायचे आहे.');
+const says = ['पोलिसांनी मला बोलावले आहे', 'माझ्या मालमत्तेवर वाद आहे', 'माझ्या वैवाहिक जीवनात अडचण आहे', 'चेक बाऊन्स झाला आहे', 'कंपनी पैसे परत देत नाही', 'नोकरी किंवा करारात वाद आहे'];
+const faqs = [['कार्यालय कोठे आहे?', 'ऑफिस २०२, दुसरा मजला, एकबोटे हॉस्पिटल, कुशाभाऊ जेजुरीकर रोड, रेव्हेन्यू कॉलनी, पुणे ४११००५.'], ['कोणत्या न्यायालयांत काम पाहिले जाते?', 'जिल्हा व सत्र न्यायालय, पुणे आणि मुंबई उच्च न्यायालय.'], ['पहिल्या भेटीला काय आणावे?', 'ओळखपत्र, मिळालेल्या सर्व नोटिसा किंवा आदेश आणि महत्त्वाच्या तारखांची थोडक्यात यादी.'], ['चेक बाऊन्स झाल्यावर किती दिवसांत नोटीस पाठवावी?', 'बँकेकडून माहिती मिळाल्यापासून ३० दिवसांच्या आत लेखी नोटीस पाठवावी लागते. नोटीस मिळाल्यानंतर पैसे देण्यासाठी १५ दिवसांची मुदत असते.']];
+---
+<Base lang="mr" title="अ‍ॅड. अभिषेक बडे, पुणे | वकील, जिल्हा व उच्च न्यायालय" desc="अ‍ॅड. अभिषेक बडे, पुणे. जिल्हा व सत्र न्यायालय, पुणे आणि मुंबई उच्च न्यायालय. फोन किंवा व्हॉट्सअ‍ॅप: 95187 07103." alt={{ en: '/', mr: '/mr/' }} waLink={link}>
+  <section class="page-top"><div class="wrap"><h1>अ‍ॅड. अभिषेक बडे, पुणे</h1><p class="answer">जिल्हा व सत्र न्यायालय, पुणे आणि मुंबई उच्च न्यायालय येथे वकिली. तुमची अडचण तुमच्या शब्दांत सांगा; कागदपत्रे पाहून पुढचे पर्याय समजावून सांगितले जातील.</p>
+    <div class="actions"><a class="btn" href={link} target="_blank" rel="noopener"><Icon n="chat" />व्हॉट्सअ‍ॅप करा</a><a class="btn alt" href={`tel:${site.phone}`}><Icon n="call" />फोन करा</a></div></div></section><div class="tape" aria-hidden="true"></div>
+  <section class="sec"><div class="wrap"><div class="matters-head"><h2>काय झाले आहे?</h2><p class="lede">सविस्तर माहिती इंग्रजीत आहे. अधिक माहितीसाठी थेट फोन करा.</p></div>
+    <ul class="matters">{matters.map((m, i) => <li><a href={`/practice/${m.slug}/`} hreflang="en"><q>{says[i]}</q><span>{m.mr}</span></a></li>)}</ul></div></section>
+  <section class="sec" style="padding-top:0"><div class="wrap faq"><h2>नेहमीचे प्रश्न</h2><Faq items={faqs} /></div></section>
+</Base>

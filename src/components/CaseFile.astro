@@ -1,0 +1,58 @@
+---
+import Icon from './Icon.astro';
+import { matters } from '../data/matters.js';
+import { site, waHello } from '../data/site.js';
+const stages = [['new', 'It has just started'], ['notice', 'I have received a notice'], ['court', 'A case is already in court'], ['arrest', 'Someone has been arrested']];
+const data = matters.map((m) => ({ s: m.slug, n: m.short, d: m.docs }));
+---
+<section class="file on-stone sec" id="case-file"><div class="wrap file-grid">
+  <div>
+    <h2>Prepare your case file before we speak</h2>
+    <p class="lede">Answer three questions. You get a list of papers to carry and a message ready to send. Nothing leaves your phone until you press send in WhatsApp.</p>
+    <form id="cf" onsubmit="return false">
+      <fieldset class="q"><legend>What is it about?</legend><div class="opts">{matters.map((m) => <label><input type="radio" name="m" value={m.slug} /><span>{m.short}</span></label>)}</div></fieldset>
+      <fieldset class="q"><legend>Where does it stand?</legend><div class="opts">{stages.map(([v, t]) => <label><input type="radio" name="s" value={v} /><span>{t}</span></label>)}</div></fieldset>
+      <fieldset class="q"><legend>Is there a date coming up?</legend>
+        <label for="cfd">Hearing, reply or police station date, if any</label><input class="field" style="color-scheme:dark" type="date" id="cfd" />
+        <label for="cfn" style="display:block;margin-top:1rem">Your name (optional)</label><input class="field" id="cfn" autocomplete="name" maxlength="60" />
+      </fieldset>
+    </form>
+  </div>
+  <div class="docket" id="docket" aria-live="polite">
+    <svg class="bow" viewBox="0 0 600 84" preserveAspectRatio="xMidYMin slice" fill="none" aria-hidden="true"><g stroke="#cf2229" stroke-width="15" stroke-linecap="butt"><path class="t0" d="M-400 34H1000"/><path class="t1" d="M300 34C240 -14 170 -8 176 26C182 58 254 56 300 34" pathLength="1"/><path class="t1" d="M300 34C360 -14 430 -8 424 26C418 58 346 56 300 34" pathLength="1"/><path class="t2" d="M298 36C284 60 262 70 240 84" pathLength="1"/><path class="t2" d="M302 36C316 60 338 70 360 84" pathLength="1"/></g><rect x="284" y="20" width="32" height="28" rx="6" fill="#a8161d"/></svg>
+    <h3>Your case file</h3>
+    <dl><dt>Matter</dt><dd data-m>Choose on this page</dd><dt>Stage</dt><dd data-s>Not chosen yet</dd><dt>Next date</dt><dd data-d>None given</dd></dl>
+    <div data-u></div>
+    <h4>Papers to bring</h4>
+    <ul class="tick" data-l><li>Photo ID</li><li>Every notice, letter or order you have received</li><li>A short written timeline with dates</li></ul>
+    <div class="actions"><a class="btn" data-w href={waHello} target="_blank" rel="noopener"><Icon n="chat" />Send on WhatsApp</a><button class="btn alt" type="button" data-p>Print the list</button></div>
+    <p class="small">Please do not send confidential details in the first message. The office will tell you what is needed.</p>
+  </div>
+</div>
+<script is:inline type="application/json" id="cfdata" set:html={JSON.stringify({ data, stages, wa: site.whatsapp, tel: site.phone, shown: site.phoneShown })} />
+</section>
+<script>
+  const { data, stages, wa, tel, shown } = JSON.parse(document.getElementById('cfdata')!.textContent!);
+  const f = document.getElementById('cf') as HTMLFormElement, k = document.getElementById('docket')!;
+  const $ = (s: string) => k.querySelector<HTMLElement>(s)!;
+  const extra: Record<string, string[]> = { notice: ['The envelope or email showing the date you received it'], court: ['Case number and the last order', 'Your present advocate’s name and vakalatnama, if any'], arrest: ['Name of the police station and time of arrest', 'Details of two people who can stand surety'], new: [] };
+  const esc = (s: string) => { const d = document.createElement('i'); d.textContent = s; return d.innerHTML; };
+  function draw() {
+    const v = new FormData(f), m = data.find((x: any) => x.s === v.get('m')), s = stages.find((x: any) => x[0] === v.get('s'));
+    const dv = (document.getElementById('cfd') as HTMLInputElement).value, nm = (document.getElementById('cfn') as HTMLInputElement).value.trim();
+    const dt = dv ? new Date(dv + 'T00:00') : null, ds = dt ? dt.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+    $('[data-m]').textContent = m ? m.n : 'Choose on this page'; $('[data-s]').textContent = s ? s[1] : 'Not chosen yet'; $('[data-d]').textContent = ds || 'None given';
+    const t0 = new Date(); t0.setHours(0, 0, 0, 0); const days = dt ? Math.round((+dt - +t0) / 864e5) : 99;
+    const call = `<a href="tel:${tel}">Call ${shown}</a>`;
+    $('[data-u]').innerHTML = s?.[0] === 'arrest' ? `<p class="urgent">An arrest cannot wait for a message. ${call} now.</p>` : days < 0 ? `<p class="urgent">That date has passed. ${call} so the next step can be checked.</p>` : days <= 3 ? `<p class="urgent">Your date is very close. ${call} instead of writing.</p>` : '';
+    if (m) $('[data-l]').innerHTML = [...(s ? extra[s[0]] : []), ...m.d].map((x: string) => `<li>${esc(x)}</li>`).join('');
+    const lines = ['Hello Advocate Bade, I would like to discuss a legal matter.', nm && `Name: ${nm}`, m && `Matter: ${m.n}`, s && `Stage: ${s[1]}`, ds && `Next date: ${ds}`].filter(Boolean);
+    ($('[data-w]') as HTMLAnchorElement).href = `https://wa.me/${wa}?text=${encodeURIComponent(lines.join('\n'))}`;
+    k.classList.toggle('done', !!(m && s)); k.dispatchEvent(new CustomEvent('tie', { detail: !!(m && s) }));
+  }
+  f.addEventListener('input', draw); $('[data-p]').onclick = () => print();
+  const pick = (v: string | null) => { const r = v && f.querySelector<HTMLInputElement>(`input[name=m][value="${CSS.escape(v)}"]`); if (r) { r.checked = true; draw(); } };
+  pick(new URLSearchParams(location.search).get('matter'));
+  const a = document.querySelector<HTMLFormElement>('.ask');
+  a?.addEventListener('submit', (e) => { e.preventDefault(); pick(new FormData(a).get('matter') as string); document.getElementById('case-file')!.scrollIntoView(); });
+</script>

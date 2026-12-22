@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import CaseFile from '../components/CaseFile.astro';
+import Finder from '../components/Finder.astro';
+import Faq from '../components/Faq.astro';
+import { matters } from '../data/matters.js';
+import { site } from '../data/site.js';
+const faqs = [
+  ['Where is Advocate Abhishek Bade’s office?', 'The office is on the second floor of Ekbote Hospital, Office 202, Kushabhau Jejurikar Road, Revenue Colony, Pune 411005.'],
+  ['Which courts does he appear in?', 'He appears before the District and Sessions Court, Pune and the Bombay High Court.'],
+  ['What should I bring to the first meeting?', 'Bring photo ID, every notice or order you have received, and a short timeline with dates. The case file tool on this page gives a list for your type of matter.'],
+  ['Does an old IPC case move to the BNS?', 'No. The Bharatiya Nyaya Sanhita applies to offences committed on or after 1 July 2024. An offence committed before that date is still dealt with under the Indian Penal Code.'],
+  ['What will the case cost?', 'It depends on the court, the stage and the work involved, so it is discussed after the papers have been read. Ask for the fee and likely expenses before you decide.'],
+];
+const schema = matters.map((m) => ({ '@type': 'Service', name: m.short, serviceType: m.short, url: new URL(`/practice/${m.slug}/`, Astro.site).href, provider: { '@id': new URL('/#office', Astro.site).href }, areaServed: 'Pune' }));
+---
+<Base title="Advocate Abhishek Bade, Pune | District Court and High Court" desc="Advocate Abhishek Bade appears before the District and Sessions Court, Pune and the Bombay High Court. Prepare your case file, then call or WhatsApp the office." schema={schema} alt={{ en: '/', mr: '/mr/' }}>
+  <section class="hero"><div class="hero-stick">
+    <img class="face" src="/img/portrait.webp" srcset="/img/portrait-640.webp 640w, /img/portrait.webp 1134w" sizes="(max-width:860px) 88vw, 50vw" width="1134" height="1239" alt="Advocate Abhishek Bade in court dress" fetchpriority="high" />
+    <div class="wrap hero-copy">
+      <h1><span>Abhishek</span> <span>Bade</span> <span class="role">Advocate in Pune</span></h1>
+      <div class="hero-act">
+        <p class="courts">District and Sessions Court, Pune, and the Bombay High Court.</p>
+        <form class="ask" action="/#case-file" method="get"><label for="hm">What do you need help with?</label>
+          <div class="ask-row"><select id="hm" name="matter">{matters.map((m) => <option value={m.slug}>{m.says}</option>)}</select><button class="btn" type="submit">Prepare my file</button></div></form>
+        <p class="direct">Urgent? <a href={`tel:${site.phone}`}>Call {site.phoneShown}</a></p>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="sec" id="matters"><div class="wrap">
+    <div class="matters-head"><h2>Start with what happened</h2><p class="lede">You do not need the legal name for it. Choose the line closest to your situation to see your next step, time limits and papers.</p></div>
+    <ul class="matters">{matters.map((m) => <li><a href={`/practice/${m.slug}/`}><q>{m.says}</q><span>{m.short}</span></a></li>)}</ul>
+  </div></section>
+
+  <CaseFile />
+
+  <section class="sec"><div class="wrap office">
+    <figure><img src="/img/office.webp" width="720" height="950" loading="lazy" alt="Advocate Abhishek Bade at his desk in Revenue Colony, Pune, with an empty chair for a visitor in front" /></figure>
+    <div><h2>The other chair is yours</h2>
+      <ul class="meet">
+        <li><h3>You explain it in your own words</h3><p>Begin wherever you like. Bring a relative if that makes it easier.</p></li>
+        <li><h3>The papers are read</h3><p>Dates, notices and orders come first, because time limits decide what is still possible.</p></li>
+        <li><h3>You hear the options</h3><p>What can be done, in which court, what it involves and what it may cost. Then you decide.</p></li>
+      </ul></div>
+  </div></section>
+
+  <div class="tape" aria-hidden="true"></div>
+  <section class="codes sec" id="ipc-to-bns"><div class="wrap">
+    <h2>Old section, new number</h2>
+    <p class="lede" style="margin-top:1.25rem">On 1 July 2024 the IPC became the BNS and the CrPC became the BNSS. Look up the section written on your papers.</p>
+    <Finder />
+    <p><a href="/ipc-to-bns/">See the full list of common sections</a></p>
+  </div></section>
+
+  <section class="sec"><div class="wrap about">
+    <figure><img src="/img/supreme-court.webp" width="720" height="900" loading="lazy" alt="Advocate Abhishek Bade on the steps of the Supreme Court of India, New Delhi" /><figcaption>At the Supreme Court of India, New Delhi</figcaption></figure>
+    <div><h2>An advocate you can reach</h2>
+      <p class="lede">Abhishek Bade practises from Revenue Colony, Pune. He appears before the District and Sessions Court, Pune and the Bombay High Court in criminal, civil, family and commercial matters.</p>
+      <a class="btn alt" href="/about/">About Abhishek Bade</a></div>
+  </div></section>
+
+  <section class="sec" style="padding-top:0"><div class="wrap faq"><h2>Before you call</h2><Faq items={faqs} /></div></section>
+</Base>
+<script>import '../scripts/home.js';</script>

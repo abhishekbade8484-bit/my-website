@@ -12,3 +12,4 @@ __pycache__/
 .claude/skills/seo/ms-playwright/
 .claude/skills/seo/*state*.json
 .claude/skills/seo/*.lock
+.astro/
