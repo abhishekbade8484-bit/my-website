@@ -1,0 +1,5 @@
+---
+import { matterOf, minutes } from '../data/posts.js';
+const { items, h: H = 'h3' } = Astro.props;
+---
+<ul class="posts">{items.map((p) => <li data-m={p.data.matter}><a href={`/blog/${p.id}/`}><H>{p.data.title}</H><p>{p.data.desc}</p><span class="meta">{matterOf(p).short}, {minutes(p)} min read</span></a></li>)}</ul>

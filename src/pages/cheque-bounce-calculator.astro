@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import PageTop from '../components/PageTop.astro';
+import Calc from '../components/Calc.astro';
+import PostList from '../components/PostList.astro';
+import Icon from '../components/Icon.astro';
+import { posts } from '../data/posts.js';
+const crumbs = [['Tools', '/tools/'], ['Cheque bounce dates', '/cheque-bounce-calculator/']];
+const rel = (await posts()).filter((p) => ['cheque-bounce-time-limits', 'received-a-legal-notice'].includes(p.id));
+---
+<Base title="Cheque Bounce Date Calculator, Section 138 | Adv. Bade" desc="Enter two dates to see the last day to send a section 138 notice, when the time to pay ends and the last day to file a cheque bounce complaint." crumbs={crumbs}>
+  <PageTop title="Cheque bounce date calculator" crumbs={crumbs}><p class="answer">A notice must be sent within 30 days of the bank informing you. The other person then has 15 days to pay. After that, you have one month to file.</p></PageTop>
+  <div class="wrap body-grid"><div class="prose"><Calc />
+    <h2>How the dates are counted</h2><ul><li><b>Notice:</b> 30 days from the day the bank tells you the cheque was returned.</li><li><b>Payment:</b> 15 days from the day the other person receives the notice.</li><li><b>Complaint:</b> one month, leaving out the day on which the right to complain arises.</li></ul>
+    <p>The article on <a href="/blog/cheque-bounce-time-limits/">cheque bounce time limits</a> explains the counting with a worked example.</p></div>
+    <aside class="side"><div class="panel"><h2>Cheque bounce and recovery</h2><p>What must be proved, missed dates and papers to keep.</p><a class="btn" href="/practice/cheque-bounce/">Open the full page</a></div></aside></div>
+  <section class="sec soft"><div class="wrap"><div class="head"><h2>Related articles</h2><a class="more" href="/blog/">All articles<Icon n="arrow" /></a></div><PostList items={rel} /></div></section>
+</Base>

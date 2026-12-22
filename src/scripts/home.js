@@ -31,15 +31,13 @@ function play() {
     .fromTo(l1, { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 7 }, 18).to(l1, { autoAlpha: 0, y: -40, duration: 6 }, 32)
     .fromTo(l2, { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 7 }, 42).to(l2, { autoAlpha: 0, y: -40, duration: 6 }, 58)
     .fromTo('.end', { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 7 }, 88);
-  gsap.from('.title h1', { autoAlpha: 0, scale: 1.08, letterSpacing: '.03em', transformOrigin: '0 100%', duration: 2.2, ease: 'expo.out', delay: .15 });
+  gsap.from('.title h1', { autoAlpha: 0, scale: 1.05, transformOrigin: '0 100%', duration: 2.2, ease: 'expo.out', delay: .15 });
   gsap.from('.title .under', { autoAlpha: 0, duration: 1.4, delay: 1 });
 
-  gsap.from('.docket', { rotateX: 38, rotateZ: -4, y: 160, scale: .9, transformOrigin: '50% 100%', ease: 'none', scrollTrigger: { trigger: '.file', start: 'top 80%', end: 'top 5%', scrub: .6 } });
   $$('.plate img,.poster>img').forEach((im) => gsap.fromTo(im, { scale: 1.16 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: im.parentElement, start: 'top bottom', end: 'bottom top', scrub: .6 } }));
-  $$('.matters li').forEach((li) => gsap.from(li, { autoAlpha: 0, x: -50, ease: 'none', scrollTrigger: { trigger: li, start: 'top 98%', end: 'top 78%', scrub: .5 } }));
 }
 gsap.matchMedia().add('(prefers-reduced-motion:no-preference)', play);
 
 const bg = $$('.scenes .bg img');
 $$('.matters a').forEach((a, i) => { const on = () => bg.forEach((b, j) => b.classList.toggle('on', i === j)); a.addEventListener('pointerenter', on); a.addEventListener('focus', on);
-  if (matchMedia('(hover:none)').matches) new IntersectionObserver(([e]) => e.isIntersecting && on(), { rootMargin: '-45% 0px -45% 0px' }).observe(a); });
+});

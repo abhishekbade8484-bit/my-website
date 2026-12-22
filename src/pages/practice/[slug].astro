@@ -1,45 +1,40 @@
 ---
 import Base from '../../layouts/Base.astro';
+import PageTop from '../../components/PageTop.astro';
+import PostList from '../../components/PostList.astro';
+import Calc from '../../components/Calc.astro';
 import Icon from '../../components/Icon.astro';
 import Faq from '../../components/Faq.astro';
 import { matters } from '../../data/matters.js';
+import { posts, day } from '../../data/posts.js';
 import { site, wa } from '../../data/site.js';
 export const getStaticPaths = () => matters.map((m) => ({ params: { slug: m.slug }, props: { m } }));
 const { m } = Astro.props;
 const bg = { 'criminal-bail': 'doors', 'property-civil': 'side', 'family-divorce': 'hall', 'cheque-bounce': 'pan', consumer: 'scales', 'employment-contracts': 'corridor' }[m.slug];
 const path = `/practice/${m.slug}/`, link = wa(`Hello Advocate Bade, I would like to discuss a matter.\nMatter: ${m.short}`);
 const schema = [{ '@type': 'Service', name: m.title, serviceType: m.short, description: m.desc, url: new URL(path, Astro.site).href, provider: { '@id': new URL('/#office', Astro.site).href }, areaServed: { '@type': 'City', name: 'Pune' } }];
-const when = new Date(site.reviewed).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+const id = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const all = await posts(), extra = { 'cheque-bounce': ['received-a-legal-notice'], consumer: ['builder-delay-maharera-or-consumer', 'received-a-legal-notice'], 'family-divorce': ['police-notice-section-35-bnss', 'property-papers-7-12-index-ii'] }[m.slug] || [];
+const rel = [...all.filter((p) => p.data.matter === m.slug), ...all.filter((p) => extra.includes(p.id))];
+const crumbs = [['Practice areas', '/practice/'], [m.short, path]];
+const toc = [...m.sections.map(([h]) => [id(h), h]), ...(m.calculator ? [['calculator', 'Work out your dates']] : []), ['papers', 'Papers to bring'], ['questions', 'Common questions'], ['articles', 'Related articles']];
 ---
-<Base title={m.metaTitle} desc={m.desc} schema={schema} crumbs={[[m.short, path]]} waLink={link}>
-  <section class="page-top" style={`--bg:url(/img/film/${bg}.webp)`}><div class="wrap">
-    <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/">Home</a></li><li aria-current="page">{m.short}</li></ol></nav>
-    <h1>{m.title}</h1><p class="answer">{m.answer}</p>
+<Base title={m.metaTitle} desc={m.desc} schema={schema} crumbs={crumbs} waLink={link}>
+  <PageTop title={m.title} crumbs={crumbs} bg={`/img/film/${bg}.webp`}>
     <div class="actions"><a class="btn" href={link} target="_blank" rel="noopener"><Icon n="chat" />WhatsApp the office</a><a class="btn alt" href={`tel:${site.phone}`}><Icon n="call" />Call {site.phoneShown}</a></div>
-  </div></section>
-  <section class="sec"><div class="wrap body-grid">
+  </PageTop>
+  <div class="wrap body-grid">
     <article class="prose">
-      {m.sections.map(([h, pts]) => <><h2>{h}</h2><ul class="pts">{pts.map((p) => <li set:html={p} />)}</ul></>)}
-      {m.calculator && <div class="calc on-stone" id="calculator"><h2>Work out your dates</h2>
-        <label for="c1">Date the bank told you the cheque was returned</label><input class="field" type="date" id="c1" />
-        <label for="c2">Date the other person received your notice, if sent</label><input class="field" type="date" id="c2" />
-        <output for="c1 c2">Enter the first date to see the last day for sending notice.</output>
-        <p class="small">This is a guide under sections 138 and 142 of the Negotiable Instruments Act. Have the dates confirmed, and do not wait for the last day.</p></div>}
-      <h2>Common questions</h2><Faq items={m.faqs} />
-      <p class="small">By <a href="/about/">Advocate {site.name}</a>. Law checked on <time datetime={site.reviewed}>{when}</time>. General information, not advice on your case.</p>
-      <h2>Other matters</h2><div class="next">{matters.filter((x) => x !== m).map((x) => <a href={`/practice/${x.slug}/`}>{x.short}</a>)}</div>
+      <p class="lead">{m.answer}</p>
+      {m.sections.map(([h, pts]) => <><h2 id={id(h)}>{h}</h2><ul>{pts.map((p) => <li set:html={p} />)}</ul></>)}
+      {m.calculator && <><h2>Work out your dates</h2><Calc /></>}
+      <h2 id="papers">Papers to bring</h2><ul class="tick">{m.docs.map((d) => <li>{d}</li>)}</ul>
+      <p><a href={`/?matter=${m.slug}#case-file`}>Prepare a case file with this list</a> to print it or send it on WhatsApp.</p>
+      <h2 id="questions">Common questions</h2><Faq items={m.faqs} />
+      <p class="small">Published by the office of <a href="/about/">Advocate {site.name}</a>. Law checked on <time datetime={site.reviewed}>{day(site.reviewed)}</time>. General information, not advice on your case.</p>
     </article>
-    <aside class="side"><h2>Papers to bring</h2><ul class="tick">{m.docs.map((d) => <li>{d}</li>)}</ul><a class="btn" href={`/?matter=${m.slug}#case-file`}>Prepare my case file</a></aside>
-  </div></section>
+    <aside class="side"><nav aria-labelledby="toc"><h2 id="toc">On this page</h2><ul>{toc.map(([i, t]) => <li><a href={`#${i}`}>{t}</a></li>)}</ul></nav>
+      <nav aria-labelledby="oth"><h2 id="oth">Other practice areas</h2><ul>{matters.filter((x) => x !== m).map((x) => <li><a href={`/practice/${x.slug}/`}>{x.short}</a></li>)}</ul></nav></aside>
+  </div>
+  <section class="sec soft" id="articles"><div class="wrap"><div class="head"><h2>Related articles</h2><a class="more" href="/blog/">All articles<Icon n="arrow" /></a></div><PostList items={rel} /></div></section>
 </Base>
-{m.calculator && <script>
-  import { chequeDates } from '../../scripts/cheque.js';
-  const a = document.querySelector<HTMLInputElement>('#c1')!, b = document.querySelector<HTMLInputElement>('#c2')!, o = document.querySelector('.calc output')!;
-  const f = (d: Date) => d.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-  const go = () => { const r = chequeDates(a.value, b.value); let h = '';
-    if (r.notice) h += `<p>Send the demand notice by<br><strong>${f(r.notice)}</strong></p>`;
-    if (r.pay) h += `<p>Time to pay ends on<br><strong>${f(r.pay)}</strong></p><p>File the complaint after that day, and by<br><strong>${f(r.file!)}</strong></p>`;
-    if (r.error) h = `<p>${r.error}</p>`;
-    o.innerHTML = h || 'Enter the first date to see the last day for sending notice.'; };
-  a.oninput = b.oninput = go;
-</script>}

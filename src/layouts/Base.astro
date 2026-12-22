@@ -1,11 +1,13 @@
 ---
-import '@fontsource-variable/anek-latin/index.css';
+import '@fontsource-variable/mona-sans/wght.css';
 import '@fontsource-variable/anek-devanagari/index.css';
 import '../styles/global.css';
 import Icon from '../components/Icon.astro';
-import latin from '@fontsource-variable/anek-latin/files/anek-latin-latin-wght-normal.woff2?url';
+import latin from '@fontsource-variable/mona-sans/files/mona-sans-latin-wght-normal.woff2?url';
+import { practice, tools } from '../data/nav.js';
+import { posts } from '../data/posts.js';
 import { site, address, directions, waHello } from '../data/site.js';
-const { title, poster = false, desc, lang = 'en', schema = [], crumbs = [], alt, noindex = false, waLink = waHello } = Astro.props;
+const { title, poster = false, desc, lang = 'en', schema = [], crumbs = [], alt, noindex = false, type = 'website', waLink = waHello } = Astro.props;
 const abs = (p) => new URL(p, Astro.site).href;
 const url = abs(Astro.url.pathname);
 const mr = lang === 'mr';
@@ -17,8 +19,11 @@ const web = { '@type': 'WebSite', '@id': abs('/#website'), url: abs('/'), name: 
 const page = { '@type': 'WebPage', '@id': url, url, name: title, description: desc, inLanguage: mr ? 'mr-IN' : 'en-IN', isPartOf: { '@id': abs('/#website') }, about: { '@id': abs('/#office') }, dateModified: site.reviewed };
 const bc = crumbs.length ? [{ '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], ...crumbs].map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: abs(p) })) }] : [];
 const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [org, person, web, page, ...bc, ...schema] }).replace(/</g, '\\u003c');
-const nav = [['/#matters', 'Matters'], ['/#case-file', 'Case file'], ['/ipc-to-bns/', 'IPC to BNS'], ['/about/', 'About'], ['/contact/', 'Contact']];
-const here = Astro.url.pathname;
+const here = Astro.url.pathname, t = (en, m) => (mr ? m : en);
+const groups = [[t('Practice areas', 'कार्यक्षेत्रे'), '/practice/', t('All practice areas', 'सर्व कार्यक्षेत्रे'), practice], [t('Tools', 'साधने'), '/tools/', t('All tools', 'सर्व साधने'), tools]];
+const links = [['/blog/', t('Blog', 'ब्लॉग')], ['/about/', t('About', 'परिचय')], ['/contact/', t('Contact', 'संपर्क')]];
+const inside = (h) => here.startsWith(h) || (h === '/tools/' && tools.some((x) => x.href === here));
+const latest = (await posts()).slice(0, 5);
 ---
 <!doctype html>
 <html lang={mr ? 'mr' : 'en-IN'}>
@@ -27,7 +32,8 @@ const here = Astro.url.pathname;
   <title>{title}</title><meta name="description" content={desc}>
   {noindex ? <meta name="robots" content="noindex"> : <link rel="canonical" href={url}>}
   {alt && <><link rel="alternate" hreflang="en-IN" href={abs(alt.en)}><link rel="alternate" hreflang="mr-IN" href={abs(alt.mr)}><link rel="alternate" hreflang="x-default" href={abs(alt.en)}></>}
-  <meta property="og:type" content="website"><meta property="og:title" content={title}><meta property="og:description" content={desc}><meta property="og:url" content={url}><meta property="og:image" content={abs('/img/og.jpg')}><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content={mr ? 'mr_IN' : 'en_IN'}><meta name="twitter:card" content="summary_large_image">
+  <meta property="og:type" content={type}><meta property="og:title" content={title}><meta property="og:description" content={desc}><meta property="og:url" content={url}><meta property="og:image" content={abs('/img/og.jpg')}><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content={mr ? 'mr_IN' : 'en_IN'}><meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" type="application/rss+xml" title="Law explained" href="/rss.xml">
   <meta name="theme-color" content="#0c0806"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
   {poster && <><link rel="preload" as="image" href="/film/d/00.webp" media="(min-aspect-ratio:1/1)" /><link rel="preload" as="image" href="/film/m/00.webp" media="(max-aspect-ratio:1/1)" /></>}
   <link rel="preload" href={latin} as="font" type="font/woff2" crossorigin>
@@ -36,13 +42,19 @@ const here = Astro.url.pathname;
 </head>
 <body>
   <a class="skip" href="#main">{mr ? 'मुख्य मजकुराकडे जा' : 'Skip to content'}</a>
-  <header class="top"><div class="wrap">
+  <header class:list={['top', poster && 'over']}><div class="wrap">
     <a class="brand" href={mr ? '/mr/' : '/'}>{mr ? 'अ‍ॅड. अभिषेक बडे' : 'Adv. Abhishek Bade'}</a>
-    <nav aria-label="Main">{nav.map(([h, t]) => <a href={h} aria-current={here === h ? 'page' : undefined}>{t}</a>)}<a href={mr ? '/' : '/mr/'} lang={mr ? 'en' : 'mr'}>{mr ? 'English' : 'मराठी'}</a></nav>
-    <details class="menu"><summary>Menu</summary><ul>{nav.map(([h, t]) => <li><a href={h}>{t}</a></li>)}<li><a href={mr ? '/' : '/mr/'} lang={mr ? 'en' : 'mr'}>{mr ? 'English' : 'मराठी'}</a></li></ul></details>
+    <nav class="main" aria-label="Main">
+      {groups.map(([name, href, all, items]) => <details class="dd" name="nav"><summary class:list={[inside(href) && 'cur']}>{name}<Icon n="down" /></summary><ul>{items.map((x) => <li><a href={x.href} aria-current={here === x.href ? 'page' : undefined}>{mr ? x.mr : x.name}</a></li>)}<li><a class="all" href={href}>{all}</a></li></ul></details>)}
+      {links.map(([h, n]) => <a class:list={[inside(h) && 'cur']} href={h} aria-current={here === h ? 'page' : undefined}>{n}</a>)}
+      <a href={mr ? '/' : '/mr/'} lang={mr ? 'en' : 'mr'}>{mr ? 'English' : 'मराठी'}</a>
+    </nav>
+    <a class="btn tel" href={`tel:${site.phone}`}><Icon n="call" />{site.phoneShown}</a>
+    <details class="dd menu"><summary>{t('Menu', 'मेनू')}</summary><div>{groups.map(([name, href, , items]) => <><a class="gh" href={href}>{name}</a><ul>{items.map((x) => <li><a href={x.href}>{mr ? x.mr : x.name}</a></li>)}</ul></>)}
+      {links.map(([h, n]) => <a class="gh" href={h}>{n}</a>)}<a class="gh" href={mr ? '/' : '/mr/'} lang={mr ? 'en' : 'mr'}>{mr ? 'English' : 'मराठी'}</a></div></details>
   </div></header>
   <main id="main"><slot /></main>
-  <section class="contact sec" id="contact"><div class="wrap">
+  <section class="contact" id="contact"><div class="wrap">
     <h2>{mr ? 'कार्यालयाशी संपर्क' : 'Speak to the office'}</h2>
     <div class="contact-grid">
       <div><a class="big" href={`tel:${site.phone}`}>{site.phoneShown}</a>
@@ -50,11 +62,15 @@ const here = Astro.url.pathname;
       <div><h3>{mr ? 'पत्ता' : 'Office'}</h3><address>{address}</address>{site.hours && <p>{site.hours}</p>}
         <div class="actions"><a class="btn alt" href={directions} rel="noopener" target="_blank"><Icon n="pin" />{mr ? 'दिशा पाहा' : 'Get directions'}</a></div></div>
     </div></div></section>
-  <footer><div class="wrap"><div>
-    <p>This website gives general information about Advocate Abhishek Bade and about the law. It is not legal advice, an advertisement or an invitation to engage. Reading it or sending a message does not create an advocate and client relationship.</p>
-    <ul><li><a href="/contact/">Contact</a></li><li><a href="/ipc-to-bns/">IPC to BNS finder</a></li><li><a href="/disclaimer/">Disclaimer and privacy</a></li></ul>
-    <ul><li><a href={site.google} rel="noopener" target="_blank">Google</a></li><li><a href={site.linkedin} rel="me noopener" target="_blank">LinkedIn</a></li><li><a href={site.instagram} rel="me noopener" target="_blank">Instagram</a></li></ul>
-  </div></div></footer>
+  <footer><div class="wrap">
+    <div class="cols">
+      <nav aria-labelledby="f1"><h2 id="f1">{t('Practice areas', 'कार्यक्षेत्रे')}</h2><ul>{practice.map((x) => <li><a href={x.href}>{mr ? x.mr : x.name}</a></li>)}</ul></nav>
+      <nav aria-labelledby="f2"><h2 id="f2">{t('Articles', 'लेख')}</h2><ul>{latest.map((x) => <li><a href={`/blog/${x.id}/`}>{x.data.short}</a></li>)}<li><a href="/blog/">{t('All articles', 'सर्व लेख')}</a></li></ul></nav>
+      <nav aria-labelledby="f3"><h2 id="f3">{t('Tools', 'साधने')}</h2><ul>{tools.map((x) => <li><a href={x.href}>{mr ? x.mr : x.name}</a></li>)}</ul></nav>
+      <nav aria-labelledby="f4"><h2 id="f4">{t('Office', 'कार्यालय')}</h2><ul><li><a href="/about/">{t('About', 'परिचय')}</a></li><li><a href="/contact/">{t('Contact', 'संपर्क')}</a></li><li><a href={site.google} rel="noopener" target="_blank">Google</a></li><li><a href={site.linkedin} rel="me noopener" target="_blank">LinkedIn</a></li><li><a href={site.instagram} rel="me noopener" target="_blank">Instagram</a></li></ul></nav>
+    </div>
+    <p>This website gives general information about Advocate Abhishek Bade and about the law. It is not legal advice, an advertisement or an invitation to engage. Reading it or sending a message does not create an advocate and client relationship. <a href="/disclaimer/">Disclaimer and privacy</a></p>
+  </div></footer>
   <div class="bar"><a class="btn alt" href={`tel:${site.phone}`}><Icon n="call" />{mr ? 'फोन' : 'Call'}</a><a class="btn" href={waLink} rel="noopener" target="_blank"><Icon n="chat" />WhatsApp</a></div>
   <aside class="notice" aria-label="Notice" hidden><p>{mr ? 'बार कौन्सिलच्या नियमांनुसार वकिलांना जाहिरात करता येत नाही. ही माहिती तुम्ही स्वतःहून पाहत आहात; हा कायदेशीर सल्ला नाही.' : 'Bar Council rules do not allow advocates to advertise. You are reading this information at your own request, and it is not legal advice.'}</p><button class="btn" type="button">{mr ? 'समजले' : 'I understand'}</button></aside>
   <script>
@@ -62,9 +78,11 @@ const here = Astro.url.pathname;
     let ok: string | null = '1'; try { ok = localStorage.getItem('notice'); } catch {}
     if (!ok) setTimeout(() => (n.hidden = false), 1800);
     n.querySelector('button')!.onclick = () => { n.hidden = true; try { localStorage.setItem('notice', '1'); } catch {} };
-    const m = document.querySelector<HTMLDetailsElement>('.menu')!;
-    m.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) m.open = false; });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && m.open) { m.open = false; m.querySelector('summary')!.focus(); } });
-    document.addEventListener('click', (e) => { if (!m.contains(e.target as Node)) m.open = false; });
+    const dd = [...document.querySelectorAll<HTMLDetailsElement>('.dd')];
+    dd.forEach((d) => d.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) d.open = false; }));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') dd.filter((d) => d.open).forEach((d) => { d.open = false; d.querySelector('summary')!.focus(); }); });
+    document.addEventListener('click', (e) => dd.forEach((d) => { if (!d.contains(e.target as Node)) d.open = false; }));
+    const over = document.querySelector('.top.over'), film = document.querySelector('.film');
+    if (over && film) { const f = () => over.classList.toggle('solid', film.getBoundingClientRect().bottom < 80); addEventListener('scroll', f, { passive: true }); f(); }
   </script>
 </body></html>

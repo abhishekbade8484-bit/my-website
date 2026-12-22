@@ -1,0 +1,17 @@
+<div class="calc" id="calculator">
+  <div class="two"><div><label for="c1">Date the bank told you the cheque was returned</label><input class="field" type="date" id="c1" /></div>
+  <div><label for="c2">Date the other person received your notice, if sent</label><input class="field" type="date" id="c2" /></div></div>
+  <output for="c1 c2">Enter the first date to see the last day for sending notice.</output>
+  <p class="small">This is a guide under sections 138 and 142 of the Negotiable Instruments Act. Have the dates confirmed, and do not wait for the last day.</p>
+</div>
+<script>
+  import { chequeDates } from '../scripts/cheque.js';
+  const a = document.querySelector<HTMLInputElement>('#c1')!, b = document.querySelector<HTMLInputElement>('#c2')!, o = document.querySelector('.calc output')!;
+  const f = (d: Date) => d.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const go = () => { const r = chequeDates(a.value, b.value); let h = '';
+    if (r.notice) h += `<p>Send the demand notice by<br><strong>${f(r.notice)}</strong></p>`;
+    if (r.pay) h += `<p>Time to pay ends on<br><strong>${f(r.pay)}</strong></p><p>File the complaint after that day, and by<br><strong>${f(r.file!)}</strong></p>`;
+    if (r.error) h = `<p>${r.error}</p>`;
+    o.innerHTML = h || 'Enter the first date to see the last day for sending notice.'; };
+  a.oninput = b.oninput = go;
+</script>

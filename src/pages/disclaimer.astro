@@ -1,8 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageTop from '../components/PageTop.astro';
 ---
 <Base title="Disclaimer and Privacy | Advocate Abhishek Bade" desc="The terms on which this website provides information, and what happens to the details you enter." crumbs={[['Disclaimer and privacy', '/disclaimer/']]}>
-  <section class="page-top" style="--bg:url(/img/film/corridor.webp)"><div class="wrap"><h1>Disclaimer and privacy</h1></div></section>
+  <PageTop title="Disclaimer and privacy" crumbs={[['Disclaimer and privacy', '/disclaimer/']]}></PageTop>
   <section class="sec"><div class="wrap prose">
     <h2>Information, not advertisement</h2><p>The rules of the Bar Council of India do not permit advocates to advertise or solicit work. This website provides information to people who look for it. It is not intended as an advertisement, solicitation or inducement.</p>
     <h2>Not legal advice</h2><p>The articles, section finder, date calculator and case file tool are general guides. Law and facts differ from case to case. Take advice on your own papers before acting. No advocate and client relationship exists until it is agreed.</p>

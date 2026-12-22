@@ -1,17 +1,20 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageTop from '../components/PageTop.astro';
 import { site } from '../data/site.js';
 import { matters } from '../data/matters.js';
 const facts = [['Courts', 'District and Sessions Court, Pune; Bombay High Court'], ['Office', 'Revenue Colony, Pune 411005'], ['Enrolment', site.enrolment], ['Qualifications', site.qualifications], ['Bar association', site.barAssociation]].filter((f) => f[1]);
 ---
 <Base title="About Advocate Abhishek Bade, Pune" desc="Abhishek Bade is an advocate in Pune who appears before the District and Sessions Court, Pune and the Bombay High Court. Office in Revenue Colony, Pune." crumbs={[['About', '/about/']]}>
-  <section class="page-top" style="--bg:url(/img/poster.webp)"><div class="wrap"><nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/">Home</a></li><li aria-current="page">About</li></ol></nav>
-    <h1>Abhishek Bade, Advocate</h1><p class="answer">Abhishek Bade is an advocate based in Revenue Colony, Pune. He appears before the District and Sessions Court, Pune and the Bombay High Court.</p></div></section>
-  <section class="sec"><div class="wrap body-grid"><div class="prose">
+  <PageTop title="Abhishek Bade, Advocate" crumbs={[['About', '/about/']]} bg="/img/poster.webp" pos="100% 0"><p class="answer">Abhishek Bade is an advocate based in Revenue Colony, Pune. He appears before the District and Sessions Court, Pune and the Bombay High Court.</p></PageTop>
+  <div class="wrap body-grid"><div class="prose">
     <h2>How he works</h2><p>A legal problem usually arrives as a pile of paper and one worrying date. The first job is to read the papers, find the date that matters and explain the position plainly, so that you can decide what to do next.</p>
-    <h2>Matters handled</h2><div class="next">{matters.map((m) => <a href={`/practice/${m.slug}/`}>{m.short}</a>)}</div>
-    <figure style="margin-top:3.5rem"><img src="/img/desk-2.webp" width="950" height="1024" loading="lazy" alt="Portrait of Advocate Abhishek Bade in court dress at a desk" /></figure>
-    <figure style="margin-top:3.5rem"><img src="/img/supreme-court.webp" width="720" height="900" loading="lazy" alt="Advocate Abhishek Bade on the steps of the Supreme Court of India, New Delhi" /><figcaption>At the Supreme Court of India, New Delhi</figcaption></figure>
-    <figure style="margin-top:3.5rem"><img src="/img/delhi.webp" width="1000" height="990" loading="lazy" alt="Advocate Abhishek Bade in court dress, carrying his case bag" /></figure>
-  </div><aside class="side"><h2>At a glance</h2><ul class="meet" style="margin-top:0">{facts.map(([a, b]) => <li><strong>{a}</strong><p>{b}</p></li>)}</ul><a class="btn" href="/contact/">Contact the office</a></aside></div></section>
+    <h2>Matters handled</h2><ul>{matters.map((m) => <li><a href={`/practice/${m.slug}/`}>{m.short}</a></li>)}</ul>
+    <h2>Before you meet</h2><p>You can <a href="/#case-file">prepare a case file</a> with the papers to bring, or read the <a href="/blog/">articles</a> on common questions.</p>
+  </div><aside class="side"><div class="panel"><h2>At a glance</h2><dl>{facts.map(([a, b]) => <><dt>{a}</dt><dd>{b}</dd></>)}</dl><a class="btn" href="/contact/">Contact the office</a></div></aside></div>
+  <section class="sec soft"><div class="wrap photos">
+    <figure><img src="/img/desk-2.webp" width="950" height="1024" loading="lazy" alt="Portrait of Advocate Abhishek Bade in court dress at a desk" /></figure>
+    <figure><img src="/img/supreme-court.webp" width="720" height="900" loading="lazy" alt="Advocate Abhishek Bade on the steps of the Supreme Court of India, New Delhi" /><figcaption>At the Supreme Court of India, New Delhi</figcaption></figure>
+    <figure><img src="/img/delhi.webp" width="1000" height="990" loading="lazy" alt="Advocate Abhishek Bade in court dress, carrying his case bag" /></figure>
+  </div></section>
 </Base>

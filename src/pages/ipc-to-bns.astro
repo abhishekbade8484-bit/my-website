@@ -1,20 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageTop from '../components/PageTop.astro';
 import Finder from '../components/Finder.astro';
 import { ipc, crpc } from '../data/codes.js';
 const T = [['IPC to BNS: common offences', 'IPC section', 'BNS section', ipc], ['CrPC to BNSS: common procedure', 'CrPC section', 'BNSS section', crpc]];
 ---
 <Base title="IPC to BNS and CrPC to BNSS Section Finder | Adv. Bade" desc="Find the new BNS or BNSS section for an old IPC or CrPC section. Covers 420, 498A, 302, 406, 438 and other sections people ask about most." crumbs={[['IPC to BNS', '/ipc-to-bns/']]}>
-  <section class="page-top" style="--bg:url(/img/film/pan.webp)"><div class="wrap">
-    <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/">Home</a></li><li aria-current="page">IPC to BNS</li></ol></nav>
-    <h1>IPC to BNS section finder</h1>
-    <p class="answer">The Bharatiya Nyaya Sanhita (BNS) replaced the Indian Penal Code on 1 July 2024. IPC 420 is now BNS 318(4), IPC 498A is now BNS 85 and 86, and IPC 302 is now BNS 103. Offences committed before that date are still dealt with under the IPC.</p>
+  <PageTop title="IPC to BNS section finder" crumbs={[['Tools', '/tools/'], ['IPC to BNS', '/ipc-to-bns/']]}><p class="answer">The Bharatiya Nyaya Sanhita (BNS) replaced the Indian Penal Code on 1 July 2024. IPC 420 is now BNS 318(4), IPC 498A is now BNS 85 and 86, and IPC 302 is now BNS 103. Offences committed before that date are still dealt with under the IPC.</p></PageTop>
+  <section class="sec"><div class="wrap prose wide">
     <Finder />
-  </div></section>
-  <section class="sec"><div class="wrap prose">
     {T.map(([c, a, b, rows]) => <table><caption>{c}</caption><thead><tr><th scope="col">{a}</th><th scope="col">{b}</th><th scope="col">Subject</th></tr></thead><tbody>{rows.map((r) => <tr><td>{r.o}</td><td>{r.n || 'Not retained'}</td><td>{r.s}</td></tr>)}</tbody></table>)}
     <h2>How should you read this list?</h2>
     <p>The new section covers the same subject, but the wording or punishment may have changed. The date of the offence decides which law applies. Cheque bounce cases are not affected: section 138 is in the Negotiable Instruments Act, which was not replaced.</p>
+    <p>Read more: <a href="/blog/ipc-or-bns-which-law-applies/">IPC or BNS, which law applies to your case</a>, or see the <a href="/practice/criminal-bail/">criminal and bail page</a>.</p>
     <p class="small">Checked on 22 December 2026 against published copies of the National Crime Records Bureau correspondence tables. Read the Act itself before relying on a section.</p>
   </div></section>
 </Base>

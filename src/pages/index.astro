@@ -4,6 +4,8 @@ import Icon from '../components/Icon.astro';
 import CaseFile from '../components/CaseFile.astro';
 import Finder from '../components/Finder.astro';
 import Faq from '../components/Faq.astro';
+import PostList from '../components/PostList.astro';
+import { posts } from '../data/posts.js';
 import { matters } from '../data/matters.js';
 import { site } from '../data/site.js';
 const faqs = [
@@ -13,6 +15,7 @@ const faqs = [
   ['Does an old IPC case move to the BNS?', 'No. The Bharatiya Nyaya Sanhita applies to offences committed on or after 1 July 2024. An offence committed before that date is still dealt with under the Indian Penal Code.'],
   ['What will the case cost?', 'It depends on the court, the stage and the work involved, so it is discussed after the papers have been read. Ask for the fee and likely expenses before you decide.'],
 ];
+const latest = (await posts()).slice(0, 6);
 const schema = matters.map((m) => ({ '@type': 'Service', name: m.short, serviceType: m.short, url: new URL(`/practice/${m.slug}/`, Astro.site).href, provider: { '@id': new URL('/#office', Astro.site).href }, areaServed: 'Pune' }));
 ---
 <Base title="Advocate Abhishek Bade, Pune | District Court and High Court" desc="Advocate Abhishek Bade appears before the District and Sessions Court, Pune and the Bombay High Court. Prepare your case file, then call or WhatsApp the office." schema={schema} alt={{ en: '/', mr: '/mr/' }} poster>
@@ -28,15 +31,21 @@ const schema = matters.map((m) => ({ '@type': 'Service', name: m.short, serviceT
     <i class="bar-t" aria-hidden="true"></i>
   </div></section>
 
-  <section class="scenes sec" id="matters">
-    <div class="bg" aria-hidden="true">{['corridor', 'side', 'hall', 'pan', 'scales', 'doors'].map((n, i) => <img src={`/img/film/${n}.webp`} class={i ? '' : 'on'} alt="" loading="lazy" width="1280" height="720" />)}</div>
-    <div class="wrap"><div class="matters-head"><h2>Start with what happened</h2><p class="lede">You do not need the legal name for it. Choose the line closest to your situation.</p></div>
-    <ul class="matters">{matters.map((m) => <li><a href={`/practice/${m.slug}/`}><q>{m.says}</q><span>{m.short}</span></a></li>)}</ul></div>
-  </section>
+  <section class="facts" aria-label="At a glance"><dl class="wrap">
+    <div><dt>Courts</dt><dd>District and Sessions Court, Pune<br />Bombay High Court</dd></div>
+    <div><dt>Office</dt><dd>Office 202, Ekbote Hospital<br />Revenue Colony, Pune 411005</dd></div>
+    <div><dt>Phone and WhatsApp</dt><dd><a href={`tel:${site.phone}`}>{site.phoneShown}</a></dd></div>
+  </dl></section>
+
+  <section class="scenes sec" id="matters"><div class="wrap">
+    <div class="head"><h2>What do you need help with?</h2><a class="more" href="/practice/">All practice areas<Icon n="arrow" /></a></div>
+    <div class="split"><div class="bg" aria-hidden="true">{['doors', 'side', 'hall', 'pan', 'scales', 'corridor'].map((n, i) => <img src={`/img/film/${n}.webp`} class={i ? '' : 'on'} alt="" loading="lazy" width="1280" height="720" />)}</div>
+    <ul class="matters">{matters.map((m) => <li><a href={`/practice/${m.slug}/`}><h3>{m.short}</h3><p>{m.says}</p><Icon n="arrow" /></a></li>)}</ul></div>
+  </div></section>
 
   <CaseFile />
 
-  <section class="desk"><div class="plate"><img src="/img/desk.webp" width="1536" height="1024" loading="lazy" alt="Portrait of Advocate Abhishek Bade in court dress at a desk" /><h2 class="wrap">Sit down. Say it in your own words.</h2></div>
+  <section class="desk"><div class="plate"><img src="/img/desk.webp" width="1536" height="1024" loading="lazy" alt="Portrait of Advocate Abhishek Bade in court dress at a desk" /><h2 class="wrap">What happens at the first meeting</h2></div>
     <div class="wrap"><ol class="meet row">
       <li><h3>You explain what happened</h3><p>Begin wherever you like. Bring a relative if that makes it easier.</p></li>
       <li><h3>The papers are read</h3><p>Dates, notices and orders come first, because time limits decide what is still possible.</p></li>
@@ -44,17 +53,19 @@ const schema = matters.map((m) => ({ '@type': 'Service', name: m.short, serviceT
     </ol></div></section>
 
   <section class="codes sec" id="ipc-to-bns"><div class="wrap">
-    <h2>Old section, new number</h2>
-    <p class="lede" style="margin-top:1.25rem">On 1 July 2024 the IPC became the BNS and the CrPC became the BNSS. Look up the section written on your papers.</p>
+    <div class="head"><h2>Find the new section number</h2><a class="more" href="/tools/">All tools<Icon n="arrow" /></a></div>
+    <p class="lede">On 1 July 2024 the IPC became the BNS and the CrPC became the BNSS. Look up the section written on your papers.</p>
     <Finder />
     <p><a href="/ipc-to-bns/">See the full list of common sections</a></p>
   </div></section>
 
   <section class="poster"><img src="/img/poster.webp" width="1920" height="1080" loading="lazy" alt="Portrait of Advocate Abhishek Bade in court dress" />
-    <div class="wrap"><h2>An advocate you can reach</h2>
+    <div class="wrap"><h2>About Abhishek Bade</h2>
       <p class="lede">Abhishek Bade practises from Revenue Colony, Pune. He appears before the District and Sessions Court, Pune and the Bombay High Court.</p>
-      <a class="btn" href="/about/">About Abhishek Bade</a></div></section>
+      <a class="btn" href="/about/">Read his profile</a></div></section>
 
-  <section class="sec"><div class="wrap faq"><h2>Before you call</h2><Faq items={faqs} /></div></section>
+  <section class="sec"><div class="wrap"><div class="head"><h2>Law explained</h2><a class="more" href="/blog/">All articles<Icon n="arrow" /></a></div><PostList items={latest} /></div></section>
+
+  <section class="sec soft"><div class="wrap faq"><h2>Common questions</h2><Faq items={faqs} /></div></section>
 </Base>
 <script>import '../scripts/home.js';</script>

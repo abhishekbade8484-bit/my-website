@@ -5,7 +5,7 @@ import { site, waHello } from '../data/site.js';
 const stages = [['new', 'It has just started'], ['notice', 'I have received a notice'], ['court', 'A case is already in court'], ['arrest', 'Someone has been arrested']];
 const data = matters.map((m) => ({ s: m.slug, n: m.short, d: m.docs }));
 ---
-<section class="file on-stone sec" id="case-file"><div class="wrap file-grid">
+<section class="file soft sec" id="case-file"><div class="wrap file-grid">
   <div>
     <h2>Prepare your case file before we speak</h2>
     <p class="lede">Answer three questions. You get a list of papers to carry and a message ready to send. Nothing leaves your phone until you press send in WhatsApp.</p>
@@ -13,13 +13,13 @@ const data = matters.map((m) => ({ s: m.slug, n: m.short, d: m.docs }));
       <fieldset class="q"><legend>What is it about?</legend><div class="opts">{matters.map((m) => <label><input type="radio" name="m" value={m.slug} /><span>{m.short}</span></label>)}</div></fieldset>
       <fieldset class="q"><legend>Where does it stand?</legend><div class="opts">{stages.map(([v, t]) => <label><input type="radio" name="s" value={v} /><span>{t}</span></label>)}</div></fieldset>
       <fieldset class="q"><legend>Is there a date coming up?</legend>
-        <label for="cfd">Hearing, reply or police station date, if any</label><input class="field" style="color-scheme:dark" type="date" id="cfd" />
+        <label for="cfd">Hearing, reply or police station date, if any</label><input class="field" type="date" id="cfd" />
         <label for="cfn" style="display:block;margin-top:1rem">Your name (optional)</label><input class="field" id="cfn" autocomplete="name" maxlength="60" />
       </fieldset>
     </form>
   </div>
   <div class="docket" id="docket" aria-live="polite">
-    <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor"><circle cx="60" cy="60" r="56" stroke-width="4"/><circle cx="60" cy="60" r="38" stroke-width="1.8"/></g><path id="sr" d="M60 60m-43.500 0a43.500 43.500 0 1 1 87 0a43.500 43.500 0 1 1-87 0" fill="none"/><text font-size="11.500" font-weight="700" fill="currentColor" letter-spacing="1.500"><textPath href="#sr" textLength="266">CASE FILE · PUNE · CASE FILE · PUNE · </textPath></text><text x="60" y="68" text-anchor="middle" font-family="Rozha One" font-size="22" fill="currentColor">Ready</text></svg>
+    <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor"><circle cx="60" cy="60" r="56" stroke-width="4"/><circle cx="60" cy="60" r="38" stroke-width="1.8"/></g><path id="sr" d="M60 60m-43.500 0a43.500 43.500 0 1 1 87 0a43.500 43.500 0 1 1-87 0" fill="none"/><text font-size="11.500" font-weight="700" fill="currentColor" letter-spacing="1.500"><textPath href="#sr" textLength="266">CASE FILE · PUNE · CASE FILE · PUNE · </textPath></text><text x="60" y="68" text-anchor="middle" font-weight="800" font-size="21" fill="currentColor">Ready</text></svg>
     <h3>Your case file</h3>
     <dl><dt>Matter</dt><dd data-m>Choose on this page</dd><dt>Stage</dt><dd data-s>Not chosen yet</dd><dt>Next date</dt><dd data-d>None given</dd></dl>
     <div data-u></div>

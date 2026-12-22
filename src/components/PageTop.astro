@@ -1,0 +1,10 @@
+---
+const { title, crumbs = [], bg, pos } = Astro.props;
+---
+<section class:list={['page-top', bg && 'pic']}>
+  {bg && <img src={bg} alt="" width="1280" height="720" style={pos && `object-position:${pos}`} />}
+  <div class="wrap">
+    {crumbs.length > 0 && <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/">Home</a></li>{crumbs.map(([n, h], i) => i === crumbs.length - 1 ? <li aria-current="page">{n}</li> : <li><a href={h}>{n}</a></li>)}</ol></nav>}
+    <h1>{title}</h1><slot />
+  </div>
+</section>
