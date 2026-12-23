@@ -19,7 +19,7 @@ const crumbs = [['Practice areas', '/practice/'], [m.short, path]];
 const toc = [...m.sections.map(([h]) => [id(h), h]), ...(m.calculator ? [['calculator', 'Work out your dates']] : []), ['papers', 'Papers to bring'], ['questions', 'Common questions'], ['articles', 'Related articles']];
 ---
 <Base title={m.metaTitle} desc={m.desc} schema={schema} crumbs={crumbs} waLink={link}>
-  <PageTop title={m.title} crumbs={crumbs} scene={m.slug}>
+  <PageTop title={m.title} gold="Pune" crumbs={crumbs} scene={m.slug}>
     <div class="actions"><a class="btn" href={link} target="_blank" rel="noopener"><Icon n="chat" />WhatsApp the office</a><a class="btn alt" href={`tel:${site.phone}`}><Icon n="call" />Call {site.phoneShown}</a></div>
   </PageTop>
   <div class="wrap body-grid">
@@ -35,5 +35,5 @@ const toc = [...m.sections.map(([h]) => [id(h), h]), ...(m.calculator ? [['calcu
     <aside class="side"><div class="call"><h2>Speak about your matter</h2><p>Keep the papers and any date in front of you.</p><a class="btn" href={link} target="_blank" rel="noopener"><Icon n="chat" />WhatsApp</a><a class="btn alt" href={`tel:${site.phone}`}><Icon n="call" />{site.phoneShown}</a></div><nav aria-labelledby="toc"><h2 id="toc">On this page</h2><ul>{toc.map(([i, t]) => <li><a href={`#${i}`}>{t}</a></li>)}</ul></nav>
       <nav aria-labelledby="oth"><h2 id="oth">Other practice areas</h2><ul>{matters.filter((x) => x !== m).map((x) => <li><a href={`/practice/${x.slug}/`}>{x.short}</a></li>)}</ul></nav></aside>
   </div>
-  <section class="sec soft" id="articles"><div class="wrap"><div class="head"><h2>Related articles</h2><a class="more" href="/blog/">All articles</a></div><PostList items={rel} look="plain" /></div></section>
+  <section class="sec soft" id="articles"><div class="wrap"><div class="head"><div><p class="eye">Read more</p><h2>Related <em>articles</em></h2></div><a class="more" href="/blog/">All articles<Icon n="arrow" /></a></div><PostList items={rel} /></div></section>
 </Base>

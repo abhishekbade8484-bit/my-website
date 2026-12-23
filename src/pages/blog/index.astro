@@ -8,10 +8,10 @@ const crumbs = [['Blog', '/blog/']], all = await posts(), used = matters.filter(
 const schema = [{ '@type': 'Blog', '@id': u('/blog/#blog'), name: 'Law explained', url: u('/blog/'), inLanguage: 'en-IN', publisher: { '@id': u('/#office') }, blogPost: all.map((p) => ({ '@type': 'BlogPosting', '@id': u(`/blog/${p.id}/#post`), headline: p.data.title, url: u(`/blog/${p.id}/`) })) }];
 ---
 <Base title="Legal Blog: Bail, Property, Divorce, Cheque Bounce | Pune" desc="Plain articles on police notices, anticipatory bail, cheque bounce dates, divorce, property papers, consumer complaints and unpaid salary, for readers in Pune." crumbs={crumbs} schema={schema}>
-  <PageTop title="Law explained, in plain words" crumbs={crumbs}><p class="answer">Short articles on the questions people ask first: which date matters, what a paper means and where to go next.</p></PageTop>
-  <section class="sec"><div class="wrap">
+  <PageTop title="Law explained, in plain words" gold="in plain words" crumbs={crumbs}><p class="answer">Short articles on the questions people ask first: which date matters, what a paper means and where to go next.</p></PageTop>
+  <section class="sec soft"><div class="wrap">
     <div class="filter" role="group" aria-label="Show articles about" hidden><i aria-hidden="true"></i><button type="button" data-f="" aria-pressed="true">All</button>{used.map((m) => <button type="button" data-f={m.slug} aria-pressed="false">{m.short}</button>)}</div>
-    <PostList items={all} h="h2" /><p class="sr" aria-live="polite" data-n></p>
+    <PostList items={all} h="h2" pic /><p class="sr" aria-live="polite" data-n></p>
   </div></section>
 </Base>
 <script>

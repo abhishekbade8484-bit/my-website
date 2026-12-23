@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import CaseFile from '../components/CaseFile.astro';
-import Scene from '../components/Scene.astro';
+import Matters from '../components/Matters.astro';
 import Finder from '../components/Finder.astro';
 import Faq from '../components/Faq.astro';
 import PostList from '../components/PostList.astro';
@@ -18,50 +18,59 @@ const faqs = [
   ['Does an old IPC case move to the BNS?', 'No. The Bharatiya Nyaya Sanhita applies to offences committed on or after 1 July 2024. An offence committed before that date is still dealt with under the Indian Penal Code.'],
   ['What will the case cost?', 'It depends on the court, the stage and the work involved, so it is discussed after the papers have been read. Ask for the fee and likely expenses before you decide.'],
 ];
-// The lead picture should not repeat the scene that is already open further up the page.
-const all = (await posts()).slice(0, 5), lead = all.find((p) => p.data.matter !== matters[0].slug), latest = [lead, ...all.filter((p) => p !== lead)];
+const latest = (await posts()).slice(0, 6);
 const schema = matters.map((m) => ({ '@type': 'Service', name: m.short, serviceType: m.short, url: new URL(`/practice/${m.slug}/`, Astro.site).href, provider: { '@id': new URL('/#office', Astro.site).href }, areaServed: 'Pune' }));
 ---
-<Base title="Advocate Abhishek Bade, Pune | District Court and High Court" desc="Advocate Abhishek Bade appears before the District and Sessions Court, Pune and the Bombay High Court. Prepare your case file, then call or WhatsApp the office." schema={schema} alt={{ en: '/', mr: '/mr/' }} poster>
+<Base title="Advocate Abhishek Bade, Pune | District Court and High Court" desc="Advocate Abhishek Bade appears before the District and Sessions Court, Pune and the Bombay High Court. Prepare your case file, then call or WhatsApp the office." schema={schema} alt={{ en: '/', mr: '/mr/' }} poster form>
   <section class="hero">
-    <picture><source media="(max-aspect-ratio:1/1)" srcset="/img/hall-m.webp" /><img src="/img/hall.webp" alt="" width="1280" height="720" fetchpriority="high" /></picture>
-    <div class="title"><div class="txt"><h1>Advocate in Pune for criminal, property and family matters</h1>
+    <div class="title"><div class="txt">{site.hours && <p class="pill">{site.hours}</p>}
+      <p class="eye">Advocate in Revenue Colony, Pune</p>
+      <h1>Criminal, civil and <em>family lawyer</em> in Pune</h1>
+      <p class="mr" lang="mr">जामीन, मालमत्ता, घटस्फोट, चेक बाऊन्स</p>
       <p class="say">A police call, a notice or a dispute at home is easier to face when you know which paper matters and which date comes next.</p>
-      <div class="actions"><a class="btn m" href="#case-file">Prepare your case file</a><a class="btn" href={`tel:${site.phone}`}><Icon n="call" />Call {site.phoneShown}</a><a class="btn alt" href={waHello} target="_blank" rel="noopener"><Icon n="chat" />WhatsApp</a></div>
-      <dl><div><dt>Courts</dt><dd>District and Sessions Court, Pune<br />Bombay High Court</dd></div><div><dt>Office</dt><dd>202, Ekbote Hospital<br />Revenue Colony, Pune</dd></div>{site.enrolment && <div><dt>Enrolment</dt><dd>{site.enrolment}</dd></div>}</dl></div>
+      <div class="actions"><a class="btn" href={`tel:${site.phone}`}><Icon n="call" />Call {site.phoneShown}</a><a class="btn alt" href={waHello} target="_blank" rel="noopener"><Icon n="chat" />WhatsApp</a></div>
+      <a class="where" href="#case-file">Not sure what to bring? Prepare your case file<Icon n="dn" /></a>
+      <dl class="facts">{site.enrolment && <div><dt>Enrolment</dt><dd>{site.enrolment}</dd></div>}<div><dt>Courts</dt><dd>District and Sessions Court, Pune<br />Bombay High Court</dd></div><div><dt>Office</dt><dd>202, Ekbote Hospital<br />Revenue Colony, Pune</dd></div></dl></div>
       <Arch /></div>
   </section>
 
-  <section class="scenes sec" id="matters"><div class="wrap">
-    <div class="head"><h2>What has happened?</h2><a class="more" href="/practice/">All practice areas</a></div>
-    <ul class="tiles">{matters.map((m) => <li><a href={`/practice/${m.slug}/`}><Scene slug={m.slug} wide={33} /><h3>{m.says}</h3><p>{m.short}</p><p class="law">{m.law}</p></a></li>)}</ul>
+  <section class="sec soft" id="matters"><div class="wrap">
+    <div class="head"><div><p class="eye">Start with your problem</p><h2>What has <em>happened?</em></h2><p class="lede">Pick the line that sounds like you. Each page gives the first step, the time limits and the papers to bring.</p></div></div>
+    <Matters />
+    <p class="also" style="max-width:none"><b>Also useful:</b> <a href="/blog/police-notice-section-35-bnss/">Police notices</a> <a href="/ipc-to-bns/">Old and new section numbers</a> <a href="/cheque-bounce-calculator/">Cheque bounce dates</a> <a href="/blog/received-a-legal-notice/">Replying to a legal notice</a></p>
   </div></section>
 
-  <section class="leather meeting"><img src="/img/desk.webp" width="1536" height="1024" loading="lazy" alt="Portrait of Advocate Abhishek Bade in court dress at a desk" />
-    <div><h2>About Abhishek Bade</h2><p class="lede">He begins with the papers: the notice, the order, the agreement. They show which date matters and which court to go to, and he explains both in plain words before you decide anything.</p>
-    <dl><div><dt>Courts</dt><dd>District and Sessions Court, Pune, and the Bombay High Court</dd></div><div><dt>Matters</dt><dd>Criminal, civil and property, family, cheque bounce, consumer, employment</dd></div>{facts.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}<div><dt>Office</dt><dd>{address}</dd></div></dl>
-    <a class="btn alt" href="/about/">Read his profile</a></div></section>
+  <section class="courts" aria-label="Courts"><div class="wrap"><p>Where he appears</p><dl class="facts"><div><dt>Pune</dt><dd>District and Sessions Court</dd></div><div><dt>Mumbai</dt><dd>Bombay High Court</dd></div></dl></div></section>
 
-  <section class="sec"><div class="wrap"><div class="head"><h2>How a matter usually moves</h2></div><ol class="steps-line">
-    <li><h3>You explain</h3><p>Tell it in your own order, on the phone or at the office. Bring a relative if that is easier.</p></li>
-    <li><h3>The papers are read</h3><p>Dates, notices and orders come first, because time limits decide what is still possible.</p></li>
-    <li><h3>You hear the options</h3><p>What can be done, in which court, and what it may cost. Then you decide.</p></li>
-    <li><h3>Filing and hearing</h3><p>If you go ahead, the application or reply is drafted, filed and argued, and each order is explained.</p></li>
+  <section class="sec sand"><div class="wrap adv">
+    <figure><img src="/img/desk-2.webp" width="950" height="1024" loading="lazy" style="object-position:48% 40%" alt="Portrait of Advocate Abhishek Bade in court dress at a desk" /><figcaption><b>Adv. Abhishek Bade</b>{site.qualifications || 'Advocate, Pune'}</figcaption></figure>
+    <div><p class="eye">Your advocate</p><h2>Abhishek Bade, <em>advocate</em> in Pune</h2>
+      <p>He begins with the papers: the notice, the order, the agreement. They show which date matters and which court to go to.</p><p>He then explains both in plain words, so that you can decide what to do before anything is filed.</p>
+      <dl class="facts">{facts.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}<div><dt>Courts</dt><dd>District and Sessions Court, Pune, and the Bombay High Court</dd></div><div><dt>Matters</dt><dd>Criminal, civil and property, family, cheque bounce, consumer, employment</dd></div><div><dt>Office</dt><dd>{address}</dd></div></dl>
+      <a class="more" href="/about/">Read his profile<Icon n="arrow" /></a></div>
+  </div></section>
+
+  <section class="sec dark"><div class="wrap"><div class="head"><div><p class="eye">How he works</p><h2>Every matter is <em>handled the same way</em></h2></div></div>
+    <ol class="four"><li><i>I</i><h3>Read everything</h3><p>The envelope, the date stamp and the last page can matter as much as the first.</p></li><li><i>II</i><h3>Fix the date</h3><p>Limitation, hearing and reply dates are marked first, because a missed one is hard to repair.</p></li><li><i>III</i><h3>Say it simply</h3><p>You hear what the section means for you, in ordinary language.</p></li><li><i>IV</i><h3>Let you choose</h3><p>Options, risks and likely cost are set out. The decision stays with you.</p></li></ol></div></section>
+
+  <section class="sec soft"><div class="wrap"><div class="head"><div><p class="eye">Topics</p><h2>Find your topic <em>by name or section</em></h2></div></div>
+    <ul class="topics">{topics.map(([n, l, h]) => <li><a href={h}><b>{n}</b><span>{l}</span></a></li>)}<li class="end"><a href="/practice/"><b>All practice areas</b><span>Six areas, with papers and time limits</span></a></li></ul></div></section>
+
+  <section class="sec sand"><div class="wrap"><div class="head"><div><p class="eye">What to expect</p><h2>How a matter <em>moves</em></h2></div></div><ol class="line4">
+    <li><span>Step 1</span><h3>You explain</h3><p>Tell it in your own order, on the phone or at the office. Bring a relative if that is easier.</p></li>
+    <li><span>Step 2</span><h3>The papers are read</h3><p>Dates, notices and orders come first, because time limits decide what is still possible.</p></li>
+    <li><span>Step 3</span><h3>You hear the options</h3><p>What can be done, in which court, and what it may cost. Then you decide.</p></li>
+    <li><span>Step 4</span><h3>Filing and hearing</h3><p>If you go ahead, the application or reply is drafted, filed and argued, and each order is explained.</p></li>
   </ol></div></section>
 
   <CaseFile />
 
-  <section class="sec leather"><div class="wrap"><div class="head"><h2>Find your topic</h2><a class="more" href="/blog/">All articles</a></div>
-    <ul class="topics">{topics.map(([n, l, h]) => <li><a href={h}><b>{n}</b><span>{l}</span></a></li>)}</ul></div></section>
+  <section class="sec soft"><div class="wrap"><div class="head"><div><p class="eye">Articles</p><h2>The law, <em>in plain words</em></h2></div><a class="more" href="/blog/">All articles<Icon n="arrow" /></a></div><PostList items={latest} /></div></section>
 
-  <section class="codes sec" id="ipc-to-bns"><div class="wrap">
-    <div class="head"><h2>Find the new section number</h2><a class="more" href="/tools/">All tools</a></div>
-    <p class="lede">On 1 July 2024 the IPC became the BNS and the CrPC became the BNSS. Look up the section written on your papers.</p>
+  <section class="sec"><div class="wrap faq"><div><p class="eye">Common questions</p><h2>Before you <em>call</em></h2><p class="lede">Short answers to what most people ask on the phone.</p></div><Faq items={faqs} open /></div></section>
+
+  <section class="codes sec sand" id="ipc-to-bns"><div class="wrap">
+    <div class="head"><div><p class="eye">Section finder</p><h2>Old section number, <em>new section number</em></h2><p class="lede">On 1 July 2024 the IPC became the BNS and the CrPC became the BNSS. Look up the section written on your papers.</p></div><a class="more" href="/ipc-to-bns/">Full list<Icon n="arrow" /></a></div>
     <Finder />
-    <p><a href="/ipc-to-bns/">See the full list of common sections</a></p>
   </div></section>
-
-  <section class="sec soft"><div class="wrap"><div class="head"><h2>Law explained</h2><a class="more" href="/blog/">All articles</a></div><PostList items={latest} look="first" /></div></section>
-
-  <section class="sec"><div class="wrap faq"><h2>Common questions</h2><Faq items={faqs} /></div></section>
 </Base>

@@ -1,13 +1,17 @@
 ---
 import '@fontsource-variable/anek-devanagari/index.css';
+import '@fontsource-variable/playfair-display/index.css';
+import '@fontsource-variable/playfair-display/wght-italic.css';
+import '@fontsource-variable/inter/index.css';
 import '../styles/global.css';
+import Enquiry from '../components/Enquiry.astro';
 import Icon from '../components/Icon.astro';
-import serif from '../fonts/bade-serif-latin.woff2?url';
-import latin from '../fonts/bade-sans-latin.woff2?url';
+import serif from '@fontsource-variable/playfair-display/files/playfair-display-latin-wght-normal.woff2?url';
+import italic from '@fontsource-variable/playfair-display/files/playfair-display-latin-wght-italic.woff2?url';
+import latin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import { practice, tools } from '../data/nav.js';
-import { posts } from '../data/posts.js';
 import { site, address, addressMr, directions, waHello } from '../data/site.js';
-const { title, poster = false, desc, lang = 'en', schema = [], crumbs = [], alt, noindex = false, type = 'website', waLink = waHello } = Astro.props;
+const { title, poster = false, desc, lang = 'en', schema = [], crumbs = [], alt, noindex = false, form = false, type = 'website', waLink = waHello } = Astro.props;
 const abs = (p) => new URL(p, Astro.site).href;
 const url = abs(Astro.url.pathname);
 const mr = lang === 'mr';
@@ -21,9 +25,9 @@ const bc = crumbs.length ? [{ '@type': 'BreadcrumbList', itemListElement: [['Hom
 const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [org, person, web, page, ...bc, ...schema] }).replace(/</g, '\\u003c');
 const here = Astro.url.pathname, t = (en, m) => (mr ? m : en);
 const groups = [[t('Practice areas', 'कार्यक्षेत्रे'), '/practice/', t('All practice areas', 'सर्व कार्यक्षेत्रे'), practice], [t('Tools', 'साधने'), '/tools/', t('All tools', 'सर्व साधने'), tools]];
-const links = [['/blog/', t('Blog', 'ब्लॉग')], ['/about/', t('About', 'परिचय')], ['/contact/', t('Contact', 'संपर्क')]];
+const quick = practice.slice(0, 3).map((x, i) => [x.href, t(['Criminal & bail', 'Property', 'Family'][i], ['फौजदारी', 'मालमत्ता', 'कौटुंबिक'][i])]);
+const links = [['/blog/', t('Articles', 'लेख')], ['/about/', t('About', 'परिचय')], ['/contact/', t('Contact', 'संपर्क')]];
 const inside = (h) => here.startsWith(h) || (h === '/tools/' && tools.some((x) => x.href === here));
-const latest = (await posts()).slice(0, 5);
 ---
 <!doctype html>
 <html lang={mr ? 'mr' : 'en-IN'}>
@@ -34,9 +38,9 @@ const latest = (await posts()).slice(0, 5);
   {alt && <><link rel="alternate" hreflang="en-IN" href={abs(alt.en)}><link rel="alternate" hreflang="mr-IN" href={abs(alt.mr)}><link rel="alternate" hreflang="x-default" href={abs(alt.en)}></>}
   <meta property="og:type" content={type}><meta property="og:title" content={title}><meta property="og:description" content={desc}><meta property="og:url" content={url}><meta property="og:image" content={abs('/img/og.jpg')}><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content={mr ? 'mr_IN' : 'en_IN'}><meta name="twitter:card" content="summary_large_image">
   <link rel="alternate" type="application/rss+xml" title="Law explained" href="/rss.xml">
-  <meta name="theme-color" content="#0e2a21"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  {poster && <><link rel="preload" as="image" href="/img/hall.webp" media="(min-aspect-ratio:1/1)" /><link rel="preload" as="image" href="/img/hall-m.webp" media="(max-aspect-ratio:1/1)" /></>}
-  {poster && <link rel="preload" as="image" href="/img/arch.webp" imagesrcset="/img/arch-s.webp 430w, /img/arch.webp 860w" imagesizes="(max-width:860px) 60vw, 32rem">}
+  <meta name="theme-color" content="#07112a"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  {poster && <link rel="preload" as="image" href="/img/arch.webp" imagesrcset="/img/arch-s.webp 430w, /img/arch.webp 860w" imagesizes="(max-width:860px) 74vw, 27rem">}
+  {poster && <link rel="preload" href={italic} as="font" type="font/woff2" crossorigin>}
   <link rel="preload" href={serif} as="font" type="font/woff2" crossorigin>
   <link rel="preload" href={latin} as="font" type="font/woff2" crossorigin>
   <script is:inline>document.documentElement.classList.add('js')</script>
@@ -45,41 +49,48 @@ const latest = (await posts()).slice(0, 5);
 <body>
   <a class="skip" href="#main">{mr ? 'मुख्य मजकुराकडे जा' : 'Skip to content'}</a>
   <header class:list={['top', poster && 'over']}><div class="wrap">
-    <a class="brand" href={mr ? '/mr/' : '/'}>{mr ? 'अ‍ॅड. अभिषेक बडे' : 'Adv. Abhishek Bade'}</a>
+    <a class="brand" href={mr ? '/mr/' : '/'}>{mr ? 'अ‍ॅड. अभिषेक बडे' : 'Adv. Abhishek Bade'}<span>{t('Advocate, Pune', 'वकील, पुणे')}</span></a>
     <nav class="main" aria-label="Main">
-      {groups.map(([name, href, all, items]) => <details class="dd" name="nav"><summary class:list={[inside(href) && 'cur']}>{name}<Icon n="down" /></summary><ul>{items.map((x) => <li><a href={x.href} aria-current={here === x.href ? 'page' : undefined}>{mr ? x.mr : x.name}</a></li>)}<li><a class="all" href={href}>{all}</a></li></ul></details>)}
+      {quick.map(([h, n]) => <a class:list={[here === h && 'cur']} href={h} aria-current={here === h ? 'page' : undefined}>{n}</a>)}
+      {groups.map(([name, href, all, items]) => <details class="dd" name="nav"><summary class:list={[inside(href) && !quick.some(([h]) => h === here) && 'cur']}>{name}<Icon n="down" /></summary><ul>{items.map((x) => <li><a href={x.href} aria-current={here === x.href ? 'page' : undefined}>{mr ? x.mr : x.name}</a></li>)}<li><a class="all" href={href}>{all}</a></li></ul></details>)}
       {links.map(([h, n]) => <a class:list={[inside(h) && 'cur']} href={h} aria-current={here === h ? 'page' : undefined}>{n}</a>)}
       <a href={mr ? '/' : '/mr/'} lang={mr ? 'en' : 'mr'}>{mr ? 'English' : 'मराठी'}</a>
     </nav>
-    <a class="btn tel" href={`tel:${site.phone}`}><Icon n="call" />{site.phoneShown}</a>
-    <details class="dd menu"><summary>{t('Menu', 'मेनू')}</summary><div>{groups.map(([name, href, , items]) => <><a class="gh" href={href}>{name}</a><ul>{items.map((x) => <li><a href={x.href}>{mr ? x.mr : x.name}</a></li>)}</ul></>)}
-      {links.map(([h, n]) => <a class="gh" href={h}>{n}</a>)}<a class="gh" href={mr ? '/' : '/mr/'} lang={mr ? 'en' : 'mr'}>{mr ? 'English' : 'मराठी'}</a></div></details>
+    <a class="phone" href={`tel:${site.phone}`} aria-label={`${t('Call', 'फोन करा')} ${site.phoneShown}`}><Icon n="call" /></a>
+    <a class="btn go2" href="/contact/"><Icon n="cal" />{t('Consultation', 'भेट')}</a>
+    <details class="dd menu"><summary aria-label={t('Menu', 'मेनू')}><Icon n="menu" class="o" /><Icon n="x" class="x" /></summary><div>
+      <a class="btn start" href="/blog/police-notice-section-35-bnss/">{t('Police call or arrest? Start here', 'पोलिसांचा फोन किंवा अटक? येथे सुरू करा')}<Icon n="arrow" /></a>
+      <nav aria-label={t('Menu', 'मेनू')}>{groups.map(([name, href, all, items]) => <details class="sub"><summary>{name}<Icon n="down" /></summary><ul>{items.map((x) => <li><a href={x.href}>{mr ? x.mr : x.name}</a></li>)}<li><a href={href}>{all}</a></li></ul></details>)}
+      {links.map(([h, n]) => <a class="gh" href={h}>{n}</a>)}<a class="gh" href={mr ? '/' : '/mr/'} lang={mr ? 'en' : 'mr'}>{mr ? 'English' : 'मराठी'}</a></nav>
+      <address>{mr ? addressMr : address}</address></div></details>
   </div></header>
   <main id="main"><slot /></main>
-  <section class="contact" id="contact" aria-labelledby="ch"><div class="wrap">
-    <h2 id="ch">{mr ? 'कार्यालयाशी संपर्क' : 'Speak to the office'}</h2>
-    <div class="contact-grid">
-      <div><a class="big" href={`tel:${site.phone}`}>{site.phoneShown}</a>
-        <div class="actions"><a class="btn" href={waLink} rel="noopener" target="_blank"><Icon n="chat" />WhatsApp</a><a class="btn alt" href={`tel:${site.phone}`}><Icon n="call" />{mr ? 'फोन करा' : 'Call'}</a></div></div>
-      <div><h3>{mr ? 'पत्ता' : 'Office'}</h3><address>{mr ? addressMr : address}</address>{site.hours && <p>{site.hours}</p>}
-        <div class="actions"><a class="btn alt" href={directions} rel="noopener" target="_blank"><Icon n="pin" />{mr ? 'दिशा पाहा' : 'Get directions'}</a></div></div>
-    </div></div></section>
+  {form ? <section class="contact" id="contact" aria-labelledby="ch"><div class="wrap contact-grid">
+    <div><p class="eye">Consultation</p><h2 id="ch">Speak to <em>the office</em></h2>
+      <p class="lede">Keep the papers and any date in front of you. If an arrest or a hearing is close, call instead of writing.</p>
+      <ul class="checks"><li><Icon n="tick" />Your papers are read before options are discussed</li><li><Icon n="tick" />What you tell an advocate about your case is confidential</li><li><Icon n="tick" />You decide the next step after hearing the options</li></ul>
+      <div class="actions"><a class="btn" href={waLink} rel="noopener" target="_blank"><Icon n="chat" />WhatsApp</a><a class="btn alt" href={`tel:${site.phone}`}><Icon n="call" />Call {site.phoneShown}</a></div></div>
+    <Enquiry /></div></section>
+  : <section class="contact band" id="contact" aria-labelledby="ch"><div class="wrap"><h2 id="ch">{mr ? 'कार्यालयाशी संपर्क' : <>Speak to <em>the office</em></>}</h2>
+    <p class="lede">{t('Keep the papers and any date in front of you when you call.', 'फोन करताना कागदपत्रे आणि पुढील तारीख जवळ ठेवा.')}</p>
+    <div class="actions"><a class="btn" href={`tel:${site.phone}`}><Icon n="call" />{t('Call', 'फोन करा')} {site.phoneShown}</a><a class="btn alt" href={waLink} rel="noopener" target="_blank"><Icon n="chat" />{t('WhatsApp', 'व्हॉट्सअ‍ॅप')}</a></div></div></section>}
   <footer><div class="wrap">
     <div class="cols">
-      <nav aria-labelledby="f1"><h2 id="f1">{t('Practice areas', 'कार्यक्षेत्रे')}</h2><ul>{practice.map((x) => <li><a href={x.href}>{mr ? x.mr : x.name}</a></li>)}</ul></nav>
-      <nav aria-labelledby="f2"><h2 id="f2">{t('Articles', 'लेख')}</h2><ul>{latest.map((x) => <li><a href={`/blog/${x.id}/`} lang={mr ? 'en' : undefined} hreflang={mr ? 'en' : undefined}>{x.data.short}</a></li>)}<li><a href="/blog/">{t('All articles', 'सर्व लेख')}</a></li></ul></nav>
-      <nav aria-labelledby="f3"><h2 id="f3">{t('Tools', 'साधने')}</h2><ul>{tools.map((x) => <li><a href={x.href}>{mr ? x.mr : x.name}</a></li>)}</ul></nav>
-      <nav aria-labelledby="f4"><h2 id="f4">{t('Office', 'कार्यालय')}</h2><ul><li><a href="/about/">{t('About', 'परिचय')}</a></li><li><a href="/contact/">{t('Contact', 'संपर्क')}</a></li><li><a href={site.google} rel="noopener" target="_blank">Google</a></li><li><a href={site.linkedin} rel="me noopener" target="_blank">LinkedIn</a></li><li><a href={site.instagram} rel="me noopener" target="_blank">Instagram</a></li></ul></nav>
+      <div class="about"><a class="brand" href={mr ? '/mr/' : '/'}>{mr ? 'अ‍ॅड. अभिषेक बडे' : 'Adv. Abhishek Bade'}<span>{t('Advocate, Pune', 'वकील, पुणे')}</span></a><p>{t('Criminal, civil, family, cheque, consumer and employment matters before the District and Sessions Court, Pune and the Bombay High Court.', 'जिल्हा व सत्र न्यायालय, पुणे आणि मुंबई उच्च न्यायालय.')}</p>
+        <div class="social"><a href={site.linkedin} rel="me noopener" target="_blank" aria-label="LinkedIn"><Icon n="linkedin" /></a><a href={site.instagram} rel="me noopener" target="_blank" aria-label="Instagram"><Icon n="instagram" /></a><a href={site.google} rel="noopener" target="_blank" aria-label="Google"><Icon n="pin" /></a></div></div>
+      <nav aria-labelledby="f1"><h2 id="f1">{t('Practice areas', 'कार्यक्षेत्रे')}</h2><ul>{practice.map((x) => <li><a href={x.href}><Icon n="next" />{mr ? x.mr : x.name}</a></li>)}</ul></nav>
+      <nav aria-labelledby="f2"><h2 id="f2">{t('Quick links', 'दुवे')}</h2><ul>{[...links.slice(1), links[0], ...tools.map((x) => [x.href, mr ? x.mr : x.name]), ['/mr/', 'मराठी']].map(([h, n]) => <li><a href={h} lang={n === 'मराठी' ? 'mr' : undefined}><Icon n="next" />{n}</a></li>)}</ul></nav>
+      <div class="reach"><h2>{t('Contact', 'संपर्क')}</h2><ul><li><a href={`tel:${site.phone}`}><Icon n="call" />{t('Call', 'फोन')} {site.phoneShown}</a></li><li><a href={waLink} rel="noopener" target="_blank"><Icon n="chat" />{t('WhatsApp', 'व्हॉट्सअ‍ॅप')}</a></li><li><a href={directions} rel="noopener" target="_blank"><Icon n="pin" /><address>{mr ? addressMr : address}</address></a></li></ul>{site.hours && <p>{site.hours}</p>}</div>
     </div>
-    <p>{mr ? 'या संकेतस्थळावर अ‍ॅड. अभिषेक बडे आणि कायद्याविषयी सर्वसाधारण माहिती दिली आहे. ही माहिती कायदेशीर सल्ला, जाहिरात किंवा काम मिळवण्याचा प्रयत्न नाही. ती वाचल्याने किंवा संदेश पाठवल्याने वकील आणि पक्षकार असे नाते निर्माण होत नाही.' : 'This website gives general information about Advocate Abhishek Bade and about the law. It is not legal advice, an advertisement or an invitation to engage. Reading it or sending a message does not create an advocate and client relationship.'} <a href="/disclaimer/">{mr ? 'अस्वीकरण आणि गोपनीयता' : 'Disclaimer and privacy'}</a></p>
+    <div class="legal"><p>{mr ? 'या संकेतस्थळावर अ‍ॅड. अभिषेक बडे आणि कायद्याविषयी सर्वसाधारण माहिती दिली आहे. ही माहिती कायदेशीर सल्ला, जाहिरात किंवा काम मिळवण्याचा प्रयत्न नाही. ती वाचल्याने किंवा संदेश पाठवल्याने वकील आणि पक्षकार असे नाते निर्माण होत नाही.' : 'This website gives general information about Advocate Abhishek Bade and about the law. It is not legal advice, an advertisement or an invitation to engage. Reading it or sending a message does not create an advocate and client relationship.'}</p><p>© {site.reviewed.slice(0, 4)} {t('Advocate Abhishek Bade', 'अ‍ॅड. अभिषेक बडे')}. <a href="/disclaimer/">{t('Disclaimer and privacy', 'अस्वीकरण आणि गोपनीयता')}</a></p></div>
   </div></footer>
-  <aside aria-label={mr ? 'थेट संपर्क' : 'Quick contact'}><a class="btn float" href={waLink} rel="noopener" target="_blank"><Icon n="chat" /><span class="sr">{mr ? 'व्हॉट्सअ‍ॅप' : 'WhatsApp the office'}</span></a>
-  <div class="bar"><a class="btn alt" href={`tel:${site.phone}`}><Icon n="call" />{mr ? 'फोन' : 'Call'}</a><a class="btn" href={waLink} rel="noopener" target="_blank"><Icon n="chat" />WhatsApp</a></div></aside>
-  <aside class="notice" aria-label="Notice" hidden><p>{mr ? 'बार कौन्सिलच्या नियमांनुसार वकिलांना जाहिरात करता येत नाही. ही माहिती तुम्ही स्वतःहून पाहत आहात; हा कायदेशीर सल्ला नाही.' : 'Bar Council rules do not allow advocates to advertise. You are reading this information at your own request, and it is not legal advice.'}</p><button class="btn" type="button">{mr ? 'समजले' : 'I understand'}</button></aside>
+  <aside aria-label={t('Quick contact', 'थेट संपर्क')}><div class="float"><a class="btn" href={`tel:${site.phone}`} aria-label={t('Call the office', 'कार्यालयाला फोन करा')}><Icon n="call" /></a><a class="btn wa" href={waLink} rel="noopener" target="_blank"><Icon n="chat" /><span>{t('WhatsApp', 'व्हॉट्सअ‍ॅप')}</span></a></div>
+  <div class="bar"><a href={`tel:${site.phone}`}><Icon n="call" />{t('Call', 'फोन')}</a><a class="wa" href={waLink} rel="noopener" target="_blank"><Icon n="chat" />{t('WhatsApp', 'व्हॉट्सअ‍ॅप')}</a><a href="/contact/"><Icon n="cal" />{t('Consult', 'भेट')}</a></div></aside>
+  <aside class="notice" aria-label={t('Notice', 'सूचना')} hidden><p>{mr ? 'ही सर्वसाधारण माहिती आहे; जाहिरात किंवा कायदेशीर सल्ला नाही.' : 'Information you have chosen to read, not an advertisement or legal advice.'} <a href="/disclaimer/">{t('Disclaimer', 'अस्वीकरण')}</a></p><button class="btn" type="button">{t('OK', 'ठीक आहे')}</button></aside>
   <script>
     const n = document.querySelector<HTMLElement>('.notice')!;
     let ok: string | null = '1'; try { ok = localStorage.getItem('notice'); } catch {}
-    if (!ok) setTimeout(() => (n.hidden = false), 1800);
+    if (!ok) n.hidden = false;
     n.querySelector('button')!.onclick = () => { n.hidden = true; try { localStorage.setItem('notice', '1'); } catch {} };
     const dd = [...document.querySelectorAll<HTMLDetailsElement>('.dd')];
     dd.forEach((d) => d.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) d.open = false; }));

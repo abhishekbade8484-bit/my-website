@@ -1,0 +1,7 @@
+---
+// Numbered situation cards, in English or Marathi.
+import Icon from './Icon.astro';
+import { matters } from '../data/matters.js';
+const { mr = null, h: H = 'h3' } = Astro.props;
+---
+<ul class="cards">{matters.map((m, i) => <li><a class="card" href={`/practice/${m.slug}/`} hreflang={mr ? 'en' : undefined}><span class="no" aria-hidden="true">{(i + 1).toLocaleString(mr ? 'mr' : 'en', { minimumIntegerDigits: 2 })}</span><H>{mr ? mr[i] : m.says}</H>{!mr && <p>{m.first}</p>}<div class="foot"><b>{mr ? m.mr : m.short}<Icon n="arrow" /></b>{!mr && <span>{m.law}</span>}</div></a></li>)}</ul>

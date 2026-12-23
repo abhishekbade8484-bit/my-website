@@ -1,6 +1,5 @@
-import sys,os; S=sys.argv[1]; sys.path.insert(0,S+'/film')
+import sys,os; S=sys.argv[1]
 from PIL import Image
-from grade import grade
 O='/home/user/my-website/public/img/desk/'; os.makedirs(O,exist_ok=True)
 for n,s in dict(criminal='criminal-bail',property='property-civil',family='family-divorce',cheque='cheque-bounce',consumer='consumer',employment='employment-contracts').items():
     f=f'{S}/obj/f-{n}.png'; f=f if os.path.exists(f) else f'{S}/obj/t-{n}-a.png'

@@ -3,6 +3,7 @@ import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PageTop from '../../components/PageTop.astro';
 import PostList from '../../components/PostList.astro';
+import Icon from '../../components/Icon.astro';
 import { posts, matterOf, minutes, day } from '../../data/posts.js';
 import { site, wa } from '../../data/site.js';
 export async function getStaticPaths() { return (await posts()).map((p) => ({ params: { slug: p.id }, props: { p } })); }
@@ -24,5 +25,5 @@ const schema = [{ '@type': 'BlogPosting', '@id': u(path + '#post'), headline: d.
     <aside class="side"><nav aria-labelledby="toc"><h2 id="toc">On this page</h2><ul>{headings.filter((h) => h.depth === 2).map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul></nav>
       <div class="panel"><h2>{m.short}</h2><p>Time limits, papers to bring and common questions.</p><a class="btn" href={`/practice/${m.slug}/`}>Open the full page</a>{d.tool && <a class="btn alt" href={d.tool[1]}>{d.tool[0]}</a>}</div></aside>
   </div>
-  <section class="sec soft"><div class="wrap"><div class="head"><h2>Read next</h2><a class="more" href="/blog/">All articles</a></div><PostList items={rel} look="plain" /></div></section>
+  <section class="sec soft"><div class="wrap"><div class="head"><h2>Read <em>next</em></h2><a class="more" href="/blog/">All articles<Icon n="arrow" /></a></div><PostList items={rel} /></div></section>
 </Base>

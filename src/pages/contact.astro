@@ -2,15 +2,20 @@
 import Base from '../layouts/Base.astro';
 import CaseFile from '../components/CaseFile.astro';
 import PageTop from '../components/PageTop.astro';
-import { address, site } from '../data/site.js';
+import Enquiry from '../components/Enquiry.astro';
+import Icon from '../components/Icon.astro';
+import { address, site, directions, waHello } from '../data/site.js';
 ---
 <Base title="Contact Advocate Abhishek Bade | Revenue Colony, Pune" desc="Call or WhatsApp Advocate Abhishek Bade on 95187 07103, or visit Office 202, Second Floor, Ekbote Hospital, Revenue Colony, Pune 411005." crumbs={[['Contact', '/contact/']]}>
-  <PageTop title="Contact the office" crumbs={[['Contact', '/contact/']]} bg="/img/film/doors.webp"><p class="answer">Call for anything urgent. For everything else, a short WhatsApp message is enough to begin.</p>
-    <div class="actions"><a class="btn" href="#case-file">Prepare my case file first</a></div></PageTop>
-  <section class="sec"><div class="wrap three-up">
-    <div><h2>If it is urgent</h2><p>An arrest, or a date in the next few days, should not wait for a message. Call <a href={`tel:${site.phone}`}>{site.phoneShown}</a>.</p></div>
-    <div><h2>If you are writing</h2><p>Send your name, the type of matter and any upcoming date. Please leave confidential details out of the first message.</p></div>
-    <div><h2>If you are visiting</h2><p>{address}. Bring photo ID and <a href="#case-file">the papers for your matter</a>.</p></div>
-  </div></section>
+  <PageTop title="Contact the office" gold="the office" crumbs={[['Contact', '/contact/']]}><p class="answer">Call for anything urgent. For everything else, a short WhatsApp message is enough to begin.</p></PageTop>
+  <section class="sec soft"><div class="wrap talk">
+    <div><p class="eye">Reach the office</p><h2>Three ways to <em>begin</em></h2>
+      <ul class="ways">
+        <li><span class="ico"><Icon n="call" /></span><div><b>If it is urgent</b><p>An arrest, or a date in the next few days, should not wait for a message. Call <a href={`tel:${site.phone}`}>{site.phoneShown}</a>.</p></div></li>
+        <li><span class="ico"><Icon n="chat" /></span><div><b>If you are writing</b><p>Send your name, the type of matter and any upcoming date <a href={waHello} target="_blank" rel="noopener">on WhatsApp</a>.</p></div></li>
+        <li><span class="ico"><Icon n="pin" /></span><div><b>If you are visiting</b><address>{address}</address><p><a href={directions} target="_blank" rel="noopener">Get directions</a>. Bring photo ID and <a href="#case-file">the papers for your matter</a>.</p></div></li>
+        {site.hours && <li><span class="ico"><Icon n="cal" /></span><div><b>Hours</b><p>{site.hours}</p></div></li>}
+      </ul></div>
+    <Enquiry /></div></section>
   <CaseFile />
 </Base>

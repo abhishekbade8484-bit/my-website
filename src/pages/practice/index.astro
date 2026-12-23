@@ -1,14 +1,14 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageTop from '../../components/PageTop.astro';
-import Scene from '../../components/Scene.astro';
+import Icon from '../../components/Icon.astro';
 import { matters } from '../../data/matters.js';
 import { posts } from '../../data/posts.js';
 const crumbs = [['Practice areas', '/practice/']], all = await posts();
 ---
 <Base title="Practice Areas | Advocate Abhishek Bade, Pune" desc="Criminal and bail, property, family, cheque bounce, consumer and employment matters in Pune: what each one involves, time limits and papers to bring." crumbs={crumbs}>
-  <PageTop title="Practice areas" crumbs={crumbs} bg="/img/film/corridor.webp"><p class="answer">Choose the area closest to your situation. Each page explains the first steps, the time limits, the papers to bring and the questions people ask most.</p></PageTop>
-  <section class="sec"><div class="wrap"><ul class="set">{matters.map((m) => { const rel = all.filter((p) => p.data.matter === m.slug).slice(0, 2); return <li>
-    <a class="pix" href={`/practice/${m.slug}/`} tabindex="-1" aria-hidden="true"><Scene slug={m.slug} style={`view-transition-name:scene-${m.slug}`} /></a>
-    <h2><a href={`/practice/${m.slug}/`}>{m.short}</a></h2><p>{m.first}</p>{rel.length > 0 && <ul>{rel.map((p) => <li><a href={`/blog/${p.id}/`}>{p.data.short}</a></li>)}</ul>}</li>; })}</ul></div></section>
+  <PageTop title="Practice areas" gold="areas" crumbs={crumbs}><p class="answer">Choose the area closest to your situation. Each page explains the first steps, the time limits, the papers to bring and the questions people ask most.</p></PageTop>
+  <section class="sec soft"><div class="wrap"><ul class="cards">{matters.map((m) => <li><a class="card" href={`/practice/${m.slug}/`}><span class="ico"><Icon n={m.slug} /></span><h2>{m.short}</h2><p>{m.first}</p><div class="foot"><b>Open the page<Icon n="arrow" /></b><span>{m.law}</span></div></a></li>)}</ul></div></section>
+  <section class="sec"><div class="wrap"><div class="head"><div><p class="eye">Articles by area</p><h2>Read about <em>your matter</em></h2></div><a class="more" href="/blog/">All articles<Icon n="arrow" /></a></div>
+    <ul class="topics">{all.map((p) => <li><a href={`/blog/${p.id}/`}><b>{p.data.short}</b><span>{matters.find((m) => m.slug === p.data.matter).short}</span></a></li>)}<li><a href="/ipc-to-bns/"><b>IPC to BNS finder</b><span>Old and new section numbers</span></a></li><li><a href="/cheque-bounce-calculator/"><b>Cheque bounce dates</b><span>Date calculator</span></a></li><li class="end"><a href="/#case-file"><b>Prepare a case file</b><span>The papers to bring for your kind of matter</span></a></li></ul></div></section>
 </Base>

@@ -1,0 +1,23 @@
+---
+// A short enquiry that opens WhatsApp with the message written. Nothing is stored or sent by this site.
+import Icon from './Icon.astro';
+import { matters } from '../data/matters.js';
+import { site } from '../data/site.js';
+const { title = 'Write to the office' } = Astro.props;
+---
+<form class="form" id="enq" action={`https://wa.me/${site.whatsapp}`} method="get" target="_blank" rel="noopener">
+  <h3>{title}</h3><p>This opens WhatsApp with your message ready. You can read it before you send it.</p>
+  <div class="two"><div><label for="en">Your name</label><input class="field" id="en" autocomplete="name" maxlength="60" /></div>
+  <div><label for="ed">Next date, if any</label><input class="field" id="ed" type="date" /></div></div>
+  <label for="em">Type of matter</label><select class="field" id="em"><option value="">Choose one</option>{matters.map((m) => <option>{m.short}</option>)}<option>Something else</option></select>
+  <label for="et">What is it about, in a line or two?</label><textarea class="field" id="et" name="text" rows="4" maxlength="600"></textarea>
+  <button class="btn"><Icon n="chat" />Continue in WhatsApp</button>
+  <p class="small">Please leave confidential details and documents out of the first message. Writing to the office does not create an advocate and client relationship.</p>
+</form>
+<script>
+  const f = document.getElementById('enq') as HTMLFormElement, v = (i: string) => (document.getElementById(i) as HTMLInputElement).value.trim();
+  f.addEventListener('submit', (e) => { e.preventDefault();
+    const d = v('ed') && new Date(v('ed') + 'T00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+    const t = ['Hello Advocate Bade, I would like to discuss a legal matter.', v('en') && `Name: ${v('en')}`, v('em') && `Matter: ${v('em')}`, d && `Next date: ${d}`, v('et') && `About: ${v('et')}`].filter(Boolean).join('\n');
+    window.open(`${f.action}?text=${encodeURIComponent(t)}`, '_blank', 'noopener'); });
+</script>

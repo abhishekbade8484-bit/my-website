@@ -1,7 +1,6 @@
 ---
 import Scene from './Scene.astro';
 import { matterOf, minutes } from '../data/posts.js';
-// look: '' two columns with small pictures, 'plain' three across without pictures, 'first' leads with the newest article.
-const { items, h: H = 'h3', look = '' } = Astro.props;
+const { items, h: H = 'h3', pic = false } = Astro.props;
 ---
-<ul class:list={['posts', look]}>{items.map((p, i) => <li data-m={p.data.matter}><a href={`/blog/${p.id}/`}>{look !== 'plain' && (look !== 'first' || !i) && <Scene slug={p.data.matter} wide={look === 'first' ? 50 : 12} />}<div><H>{p.data.title}</H><p>{p.data.desc}</p><span class="meta">{matterOf(p).short}, {minutes(p)} min read</span></div></a></li>)}</ul>
+<ul class="cards posts">{items.map((p, i) => <li data-m={p.data.matter}><a class="card post" href={`/blog/${p.id}/`}>{pic && <Scene slug={p.data.matter} wide={30} eager={i < 3} />}<p class="cat">{matterOf(p).short}</p><H>{p.data.title}</H><p>{p.data.desc}</p><p class="min">{minutes(p)} min read</p></a></li>)}</ul>
