@@ -7,8 +7,10 @@ import Finder from '../components/Finder.astro';
 import Faq from '../components/Faq.astro';
 import PostList from '../components/PostList.astro';
 import { posts } from '../data/posts.js';
-import { matters } from '../data/matters.js';
-import { site } from '../data/site.js';
+import Arch from '../components/Arch.astro';
+import { matters, topics } from '../data/matters.js';
+import { site, address, waHello } from '../data/site.js';
+const facts = [['Enrolment', site.enrolment], ['Qualifications', site.qualifications], ['Bar association', site.barAssociation], ['Hours', site.hours]].filter((f) => f[1]);
 const faqs = [
   ['Where is Advocate Abhishek Bade’s office?', 'The office is on the second floor of Ekbote Hospital, Office 202, Kushabhau Jejurikar Road, Revenue Colony, Pune 411005.'],
   ['Which courts does he appear in?', 'He appears before the District and Sessions Court, Pune and the Bombay High Court.'],
@@ -23,9 +25,11 @@ const schema = matters.map((m) => ({ '@type': 'Service', name: m.short, serviceT
 <Base title="Advocate Abhishek Bade, Pune | District Court and High Court" desc="Advocate Abhishek Bade appears before the District and Sessions Court, Pune and the Bombay High Court. Prepare your case file, then call or WhatsApp the office." schema={schema} alt={{ en: '/', mr: '/mr/' }} poster>
   <section class="film"><div class="stage">
     <picture><source media="(max-aspect-ratio:1/1)" srcset="/film/m/00.webp" /><img src="/film/d/00.webp" alt="" width="1280" height="720" fetchpriority="high" /></picture>
-    <div class="shot title"><h1>Abhishek Bade</h1>
-      <div class="under"><p>Advocate in Pune. District and Sessions Court, Pune, and the Bombay High Court.</p>
-        <div class="actions"><a class="btn" href="#case-file">Prepare your case file</a><a class="btn alt" href={`tel:${site.phone}`}><Icon n="call" />{site.phoneShown}</a></div></div></div>
+    <div class="shot title"><div class="txt"><h1>Advocate in Pune for criminal, property and family matters</h1>
+      <p class="say">A police call, a notice or a dispute at home is easier to face when you know which paper matters and which date comes next.</p>
+      <div class="actions"><a class="btn m" href="#case-file">Prepare your case file</a><a class="btn" href={`tel:${site.phone}`}><Icon n="call" />Call {site.phoneShown}</a><a class="btn alt" href={waHello} target="_blank" rel="noopener"><Icon n="chat" />WhatsApp</a></div>
+      <dl><div><dt>Courts</dt><dd>District and Sessions Court, Pune<br />Bombay High Court</dd></div><div><dt>Office</dt><dd>202, Ekbote Hospital<br />Revenue Colony, Pune</dd></div>{site.enrolment && <div><dt>Enrolment</dt><dd>{site.enrolment}</dd></div>}</dl></div>
+      <Arch /></div>
     <div class="shot line"><p>The walk to court can feel long.</p></div>
     <div class="shot line r"><p>Know where you stand before the doors open.</p></div>
     <div class="shot end"><form class="ask" action="/#case-file" method="get"><label for="hm">What do you need help with?</label>
@@ -33,26 +37,27 @@ const schema = matters.map((m) => ({ '@type': 'Service', name: m.short, serviceT
     <i class="bar-t" aria-hidden="true"></i>
   </div></section>
 
-  <section class="facts" aria-label="At a glance"><dl class="wrap">
-    <div><dt>Courts</dt><dd>District and Sessions Court, Pune<br />Bombay High Court</dd></div>
-    <div><dt>Office</dt><dd>Office 202, Ekbote Hospital<br />Revenue Colony, Pune 411005</dd></div>
-    <div><dt>Phone and WhatsApp</dt><dd><a href={`tel:${site.phone}`}>{site.phoneShown}</a></dd></div>
-  </dl></section>
-
   <section class="scenes sec" id="matters"><div class="wrap">
-    <div class="head"><h2>What do you need help with?</h2><a class="more" href="/practice/">All practice areas</a></div>
-    <div class="split"><div class="bg" aria-hidden="true">{matters.map((m, i) => <Scene slug={m.slug} wide={55} class={i ? '' : 'on'} style={`--vt:scene-${m.slug}`} />)}</div>
-    <div class="matters">{matters.map((m, i) => <details class="fold" name="matter" open={!i}><summary><h3>{m.short}</h3><p>{m.says}</p><Icon n="plus" /></summary><div class="in"><Scene slug={m.slug} /><p>{m.first}</p><a class="go" href={`/practice/${m.slug}/`}>{m.link}</a></div></details>)}</div></div>
+    <div class="head"><h2>What has happened?</h2><a class="more" href="/practice/">All practice areas</a></div>
+    <ul class="tiles">{matters.map((m) => <li><a href={`/practice/${m.slug}/`}><Scene slug={m.slug} wide={33} /><h3>{m.says}</h3><p>{m.short}</p><p class="law">{m.law}</p></a></li>)}</ul>
   </div></section>
+
+  <section class="leather meeting"><img src="/img/desk.webp" width="1536" height="1024" loading="lazy" alt="Portrait of Advocate Abhishek Bade in court dress at a desk" />
+    <div><h2>About Abhishek Bade</h2><p class="lede">He begins with the papers: the notice, the order, the agreement. They show which date matters and which court to go to, and he explains both in plain words before you decide anything.</p>
+    <dl><div><dt>Courts</dt><dd>District and Sessions Court, Pune, and the Bombay High Court</dd></div><div><dt>Matters</dt><dd>Criminal, civil and property, family, cheque bounce, consumer, employment</dd></div>{facts.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}<div><dt>Office</dt><dd>{address}</dd></div></dl>
+    <a class="btn alt" href="/about/">Read his profile</a></div></section>
+
+  <section class="sec"><div class="wrap"><div class="head"><h2>How a matter usually moves</h2></div><ol class="steps-line">
+    <li><h3>You explain</h3><p>Tell it in your own order, on the phone or at the office. Bring a relative if that is easier.</p></li>
+    <li><h3>The papers are read</h3><p>Dates, notices and orders come first, because time limits decide what is still possible.</p></li>
+    <li><h3>You hear the options</h3><p>What can be done, in which court, and what it may cost. Then you decide.</p></li>
+    <li><h3>Filing and hearing</h3><p>If you go ahead, the application or reply is drafted, filed and argued, and each order is explained.</p></li>
+  </ol></div></section>
 
   <CaseFile />
 
-  <section class="green meeting"><img src="/img/desk.webp" width="1536" height="1024" loading="lazy" alt="Portrait of Advocate Abhishek Bade in court dress at a desk" />
-    <div><h2>What happens at the first meeting</h2><ol class="meet">
-      <li><h3>You explain what happened</h3><p>Begin wherever you like. Bring a relative if that makes it easier.</p></li>
-      <li><h3>The papers are read</h3><p>Dates, notices and orders come first, because time limits decide what is still possible.</p></li>
-      <li><h3>You hear the options</h3><p>What can be done, in which court, what it involves and what it may cost. Then you decide.</p></li>
-    </ol><a class="btn alt" href="/about/">About Abhishek Bade</a></div></section>
+  <section class="sec leather"><div class="wrap"><div class="head"><h2>Find your topic</h2><a class="more" href="/blog/">All articles</a></div>
+    <ul class="topics">{topics.map(([n, l, h]) => <li><a href={h}><b>{n}</b><span>{l}</span></a></li>)}</ul></div></section>
 
   <section class="codes sec" id="ipc-to-bns"><div class="wrap">
     <div class="head"><h2>Find the new section number</h2><a class="more" href="/tools/">All tools</a></div>

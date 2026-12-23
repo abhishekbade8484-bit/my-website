@@ -1,6 +1,6 @@
 export const matters = [
   {
-    slug: 'criminal-bail', first: 'Find out the FIR number, the police station and the sections applied. They decide whether bail is a right and which court hears you.', link: 'Bail, arrest and police notices', short: 'Criminal and bail', says: 'The police have called me',
+    slug: 'criminal-bail', law: 'Sections 35, 480, 482 and 483 BNSS', first: 'Find out the FIR number, the police station and the sections applied. They decide whether bail is a right and which court hears you.', link: 'Bail, arrest and police notices', short: 'Criminal and bail', says: 'The police have called me',
     mr: 'फौजदारी आणि जामीन', title: 'Criminal and bail matters in Pune',
     metaTitle: 'Bail and Criminal Advocate in Pune | Abhishek Bade',
     desc: 'What to do after an FIR, a police notice or an arrest in Pune: types of bail under the BNSS, documents to carry and how to reach Advocate Abhishek Bade.',
@@ -17,7 +17,7 @@ export const matters = [
     ],
   },
   {
-    slug: 'property-civil', first: 'Collect the title deeds, the latest 7/12 extract or property card, and Index II. If a sale or construction is about to happen, ask about an injunction at once.', link: 'Property papers and civil suits', short: 'Property and civil', says: 'There is a dispute over my property',
+    slug: 'property-civil', law: 'Title deeds, 7/12, Index II, Order 39 CPC', first: 'Collect the title deeds, the latest 7/12 extract or property card, and Index II. If a sale or construction is about to happen, ask about an injunction at once.', link: 'Property papers and civil suits', short: 'Property and civil', says: 'There is a dispute over my property',
     mr: 'मालमत्ता आणि दिवाणी', title: 'Property and civil disputes in Pune',
     metaTitle: 'Property and Civil Advocate in Pune | Abhishek Bade',
     desc: 'Property, partition, possession and civil disputes in Pune: papers to collect, time limits and how an injunction works, explained by Advocate Abhishek Bade.',
@@ -34,7 +34,7 @@ export const matters = [
     ],
   },
   {
-    slug: 'family-divorce', first: 'Divorce is by mutual consent or contested. Maintenance and custody can be decided alongside it.', link: 'Divorce, maintenance and custody', short: 'Family and divorce', says: 'My marriage is in trouble',
+    slug: 'family-divorce', law: 'Section 13B Hindu Marriage Act, section 144 BNSS', first: 'Divorce is by mutual consent or contested. Maintenance and custody can be decided alongside it.', link: 'Divorce, maintenance and custody', short: 'Family and divorce', says: 'My marriage is in trouble',
     mr: 'कौटुंबिक आणि घटस्फोट', title: 'Family and divorce matters in Pune',
     metaTitle: 'Divorce and Family Advocate in Pune | Abhishek Bade',
     desc: 'Divorce, maintenance, child custody and domestic violence matters in Pune: how mutual consent works, papers to carry and how to speak to Advocate Abhishek Bade.',
@@ -51,7 +51,7 @@ export const matters = [
     ],
   },
   {
-    slug: 'cheque-bounce', first: 'The demand notice must go out within 30 days of the bank informing you. Every later date runs from that notice.', link: 'Cheque bounce dates and papers', short: 'Cheque bounce and recovery', says: 'A cheque has bounced',
+    slug: 'cheque-bounce', law: 'Section 138 Negotiable Instruments Act', first: 'The demand notice must go out within 30 days of the bank informing you. Every later date runs from that notice.', link: 'Cheque bounce dates and papers', short: 'Cheque bounce and recovery', says: 'A cheque has bounced',
     mr: 'चेक बाऊन्स आणि वसुली', title: 'Cheque bounce and money recovery in Pune',
     metaTitle: 'Cheque Bounce Advocate in Pune, with Date Calculator',
     desc: 'Section 138 cheque bounce matters in Pune. Work out your notice and complaint dates with a free calculator, and see which papers to keep.',
@@ -69,7 +69,7 @@ export const matters = [
     ],
   },
   {
-    slug: 'consumer', first: 'A complaint must normally be filed within two years. You may file where you live or work.', link: 'Where and how to complain', short: 'Consumer complaints', says: 'A company will not refund me',
+    slug: 'consumer', law: 'Consumer Protection Act, 2019', first: 'A complaint must normally be filed within two years. You may file where you live or work.', link: 'Where and how to complain', short: 'Consumer complaints', says: 'A company will not refund me',
     mr: 'ग्राहक तक्रार', title: 'Consumer complaints in Pune',
     metaTitle: 'Consumer Complaint Advocate in Pune | Abhishek Bade',
     desc: 'Consumer complaints in Pune against sellers, builders, insurers and service providers: which commission to approach, the two-year limit and papers to keep.',
@@ -86,7 +86,7 @@ export const matters = [
     ],
   },
   {
-    slug: 'employment-contracts', first: 'Keep copies of the offer letter, agreement and emails before your access ends. Do not sign a settlement under pressure.', link: 'Unpaid salary, exits and contracts', short: 'Employment and contracts', says: 'My employer or a contract is the problem',
+    slug: 'employment-contracts', law: 'Section 27 Contract Act, Code on Wages', first: 'Keep copies of the offer letter, agreement and emails before your access ends. Do not sign a settlement under pressure.', link: 'Unpaid salary, exits and contracts', short: 'Employment and contracts', says: 'My employer or a contract is the problem',
     mr: 'नोकरी आणि करार', title: 'Employment and contract matters in Pune',
     metaTitle: 'Employment and Contract Advocate in Pune | Abhishek Bade',
     desc: 'Unpaid salary, termination, bonds, non-compete clauses and agreements in Pune: what to check before you sign, resign or reply to a notice.',
@@ -102,4 +102,23 @@ export const matters = [
       ['Do I have to reply to a legal notice?', 'There is usually no penalty for silence, but an unanswered notice may be used against you later. A short, accurate reply is generally safer.'],
     ],
   },
+];
+// The topic index on the home page: name, provision (with the old number where there is one), page.
+const c = '/practice/criminal-bail/', f = '/practice/family-divorce/';
+export const topics = [
+  ['Anticipatory bail', 'Section 482 BNSS, old 438 CrPC', '/blog/anticipatory-bail-section-482-bnss/'],
+  ['Notice from the police', 'Section 35(3) BNSS, old 41A CrPC', '/blog/police-notice-section-35-bnss/'],
+  ['Bail after arrest', 'Sections 480 and 483 BNSS, old 437 and 439 CrPC', c + '#which-kind-of-bail-applies'],
+  ['Rights on arrest', 'Sections 47, 48 and 58 BNSS, old 50, 50A and 57 CrPC', c + '#what-are-your-rights-on-arrest'],
+  ['IPC or BNS', 'Section 358 BNS, section 531 BNSS', '/blog/ipc-or-bns-which-law-applies/'],
+  ['Cheque bounce', 'Section 138 Negotiable Instruments Act', '/blog/cheque-bounce-time-limits/'],
+  ['Mutual consent divorce', 'Section 13B Hindu Marriage Act', '/blog/mutual-consent-divorce-pune/'],
+  ['Maintenance and custody', 'Section 144 BNSS, old 125 CrPC', f + '#what-can-be-asked-for-while-the-case-continues'],
+  ['Property papers', '7/12 extract, property card and Index II', '/blog/property-papers-7-12-index-ii/'],
+  ['Stopping a sale or construction', 'Order 39 Code of Civil Procedure', '/practice/property-civil/#what-does-a-temporary-injunction-do'],
+  ['Builder delay', 'Section 18 RERA, or a consumer commission', '/blog/builder-delay-maharera-or-consumer/'],
+  ['Consumer complaints', 'Consumer Protection Act, 2019', '/blog/consumer-complaint-e-jagriti/'],
+  ['Unpaid final settlement', 'Section 17(2) Code on Wages', '/blog/full-and-final-settlement-not-paid/'],
+  ['Non-compete clauses', 'Section 27 Indian Contract Act', '/practice/employment-contracts/#is-a-non-compete-clause-enforceable'],
+  ['Replying to a legal notice', 'What to check before you answer', '/blog/received-a-legal-notice/'],
 ];

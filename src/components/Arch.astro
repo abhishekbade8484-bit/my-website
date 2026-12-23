@@ -1,0 +1,10 @@
+---
+// The advocate's portrait in a pointed arch, like the arches in the film.
+import { site } from '../data/site.js';
+const p = 'M0 1V.36C0 .2.24.07.5 0C.76.07 1 .2 1 .36V1';
+---
+<figure class="arch">
+  <svg viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="arch" clipPathUnits="objectBoundingBox"><path d={p + 'Z'} /></clipPath></defs><path d={p} /><path d={p} transform="translate(-.06 -.06) scale(1.12 1.06)" /></svg>
+  <img src="/img/arch.webp" srcset="/img/arch-s.webp 430w, /img/arch.webp 860w" sizes="(max-width:860px) 60vw, 26rem" width="860" height="1200" alt="Advocate Abhishek Bade in court dress" fetchpriority="high" />
+  <figcaption><b>{site.name}</b>Advocate, Pune{site.qualifications && <><br />{site.qualifications}</>}</figcaption>
+</figure>

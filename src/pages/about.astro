@@ -6,7 +6,7 @@ import { matters } from '../data/matters.js';
 const facts = [['Courts', 'District and Sessions Court, Pune; Bombay High Court'], ['Office', 'Revenue Colony, Pune 411005'], ['Enrolment', site.enrolment], ['Qualifications', site.qualifications], ['Bar association', site.barAssociation]].filter((f) => f[1]);
 ---
 <Base title="About Advocate Abhishek Bade, Pune" desc="Abhishek Bade is an advocate in Pune who appears before the District and Sessions Court, Pune and the Bombay High Court. Office in Revenue Colony, Pune." crumbs={[['About', '/about/']]}>
-  <PageTop title="Abhishek Bade, Advocate" crumbs={[['About', '/about/']]} bg="/img/desk-2.webp" pos="50% 22%"><p class="answer">Abhishek Bade is an advocate based in Revenue Colony, Pune. He appears before the District and Sessions Court, Pune and the Bombay High Court.</p></PageTop>
+  <PageTop title="Advocate Abhishek Bade" crumbs={[['About', '/about/']]} bg="/img/desk-2.webp" pos="50% 22%"><p class="answer">Abhishek Bade is an advocate based in Revenue Colony, Pune. He appears before the District and Sessions Court, Pune and the Bombay High Court.</p></PageTop>
   <div class="wrap body-grid"><div class="prose">
     <h2>How he works</h2><p>A legal problem usually arrives as a pile of paper and one worrying date. The first job is to read the papers, find the date that matters and explain the position plainly, so that you can decide what to do next.</p>
     <h2>Matters handled</h2><ul>{matters.map((m) => <li><a href={`/practice/${m.slug}/`}>{m.short}</a></li>)}</ul>

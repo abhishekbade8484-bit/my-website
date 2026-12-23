@@ -2,6 +2,7 @@
 import '@fontsource-variable/anek-devanagari/index.css';
 import '../styles/global.css';
 import Icon from '../components/Icon.astro';
+import serif from '../fonts/bade-serif-latin.woff2?url';
 import latin from '../fonts/bade-sans-latin.woff2?url';
 import { practice, tools } from '../data/nav.js';
 import { posts } from '../data/posts.js';
@@ -33,8 +34,9 @@ const latest = (await posts()).slice(0, 5);
   {alt && <><link rel="alternate" hreflang="en-IN" href={abs(alt.en)}><link rel="alternate" hreflang="mr-IN" href={abs(alt.mr)}><link rel="alternate" hreflang="x-default" href={abs(alt.en)}></>}
   <meta property="og:type" content={type}><meta property="og:title" content={title}><meta property="og:description" content={desc}><meta property="og:url" content={url}><meta property="og:image" content={abs('/img/og.jpg')}><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content={mr ? 'mr_IN' : 'en_IN'}><meta name="twitter:card" content="summary_large_image">
   <link rel="alternate" type="application/rss+xml" title="Law explained" href="/rss.xml">
-  <meta name="theme-color" content="#12352a"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0e2a21"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
   {poster && <><link rel="preload" as="image" href="/film/d/00.webp" media="(min-aspect-ratio:1/1)" /><link rel="preload" as="image" href="/film/m/00.webp" media="(max-aspect-ratio:1/1)" /></>}
+  <link rel="preload" href={serif} as="font" type="font/woff2" crossorigin>
   <link rel="preload" href={latin} as="font" type="font/woff2" crossorigin>
   <script is:inline>document.documentElement.classList.add('js')</script>
   <script is:inline type="application/ld+json" set:html={ld} />
@@ -70,6 +72,7 @@ const latest = (await posts()).slice(0, 5);
     </div>
     <p>This website gives general information about Advocate Abhishek Bade and about the law. It is not legal advice, an advertisement or an invitation to engage. Reading it or sending a message does not create an advocate and client relationship. <a href="/disclaimer/">Disclaimer and privacy</a></p>
   </div></footer>
+  <a class="btn float" href={waLink} rel="noopener" target="_blank"><Icon n="chat" /><span class="sr">{mr ? 'व्हॉट्सअ‍ॅप' : 'WhatsApp the office'}</span></a>
   <div class="bar"><a class="btn alt" href={`tel:${site.phone}`}><Icon n="call" />{mr ? 'फोन' : 'Call'}</a><a class="btn" href={waLink} rel="noopener" target="_blank"><Icon n="chat" />WhatsApp</a></div>
   <aside class="notice" aria-label="Notice" hidden><p>{mr ? 'बार कौन्सिलच्या नियमांनुसार वकिलांना जाहिरात करता येत नाही. ही माहिती तुम्ही स्वतःहून पाहत आहात; हा कायदेशीर सल्ला नाही.' : 'Bar Council rules do not allow advocates to advertise. You are reading this information at your own request, and it is not legal advice.'}</p><button class="btn" type="button">{mr ? 'समजले' : 'I understand'}</button></aside>
   <script>
