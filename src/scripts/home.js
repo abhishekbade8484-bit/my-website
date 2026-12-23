@@ -3,6 +3,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { gold } from './gold.js';
 gsap.registerPlugin(ScrollTrigger);
 const $ = (s) => document.querySelector(s), $$ = (s) => gsap.utils.toArray(s);
+const dust = gold($('.stage'), $('.arch'));
 const COUNT = 80, film = $('.film'), stage = $('.stage');
 
 function play() {
@@ -25,7 +26,7 @@ function play() {
   const next = async () => { const i = order.shift(); if (i === undefined) return; try { const im = new Image(); im.src = `/film/${dir}/${String(i).padStart(2, '0')}.webp`; await im.decode(); fr[i] = im; draw(true); } catch {} next(); };
   for (let k = 0; k < 6; k++) next();
 
-  const [l1, l2] = $$('.line'), G = { s: 0 }; let grains; gold(stage, $('.arch')).then((r) => { grains = r; r?.set(G.s); });
+  const [l1, l2] = $$('.line'), G = { s: 0 }; let grains; dust.then((r) => { grains = r; r?.set(G.s); r?.arrive(); });
   const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: film, start: 'top top', end: 'bottom bottom', scrub: .8 } });
   tl.to(S, { f: COUNT - 1, duration: 100, onUpdate: () => draw() }, 0).to('.bar-t', { scaleX: 1, duration: 100 }, 0)
     .to('.title .txt', { autoAlpha: 0, y: -40, duration: 7, ease: 'power1.in' }, 3).to(G, { s: 1, duration: 13, onUpdate: () => grains?.set(G.s) }, 3).set('.title', { autoAlpha: 0 }, 16).fromTo('.stage', { '--veil': 1 }, { '--veil': 0, duration: 12 }, 4)
@@ -66,3 +67,6 @@ function hero(tl) {
 }
 gsap.matchMedia().add('(prefers-reduced-motion:no-preference)', play);
 
+
+// Asking for the opening always plays it, also where animations are turned off on the device.
+for (const el of [$('.again'), $('.face')]) el.addEventListener('click', () => dust.then((r) => r?.replay()));
