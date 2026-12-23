@@ -8,7 +8,7 @@ const data = matters.map((m) => ({ s: m.slug, n: m.short, d: m.docs }));
 <section class="file soft sec" id="case-file"><div class="wrap file-grid">
   <div>
     <h2>Prepare your case file before we speak</h2>
-    <p class="lede">Answer three questions. You get a list of papers to carry and a message ready to send. Nothing leaves your phone until you press send in WhatsApp.</p>
+    <p class="lede">Answer three questions. You get a list of papers to carry and a message ready to send. Nothing leaves your device until you press send in WhatsApp.</p>
     <form id="cf" onsubmit="return false"><div class="step-top" hidden><span aria-live="polite">Question 1 of 3</span><i aria-hidden="true"></i></div><div class="qs">
       <fieldset class="q"><legend>What is it about?</legend><div class="opts">{matters.map((m) => <label><input type="radio" name="m" value={m.slug} /><span>{m.short}</span></label>)}</div></fieldset>
       <fieldset class="q"><legend>Where does it stand?</legend><div class="opts">{stages.map(([v, t]) => <label><input type="radio" name="s" value={v} /><span>{t}</span></label>)}</div></fieldset>

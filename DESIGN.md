@@ -29,3 +29,6 @@ Menu, footer, sitemap, RSS and `llms.txt` are built from the same data, so new p
 - `src/data/matters.js`: practice pages and the topic index
 - `src/data/codes.js`: IPC to BNS and CrPC to BNSS list
 - Set `SITE_URL` when building anywhere other than Vercel, so search tags use the real domain.
+
+## Audit, 23 December 2026
+Related article lists are text only (`look="plain"`), because the six desk pictures repeated side by side. Table captions use the serif. Arrest rights follow Mihir Rajesh Shah v. State of Maharashtra (2025): written grounds, in a language the person understands. An article changed after publishing carries an `updated` date.

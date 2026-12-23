@@ -3,7 +3,6 @@ import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PageTop from '../../components/PageTop.astro';
 import PostList from '../../components/PostList.astro';
-import Icon from '../../components/Icon.astro';
 import { posts, matterOf, minutes, day } from '../../data/posts.js';
 import { site, wa } from '../../data/site.js';
 export async function getStaticPaths() { return (await posts()).map((p) => ({ params: { slug: p.id }, props: { p } })); }
@@ -13,17 +12,17 @@ const crumbs = [['Blog', '/blog/'], [d.short, path]];
 // Related: same area first, then articles this one links to, then the newest.
 const rel = [...new Set([...all.filter((x) => x.data.matter === d.matter), ...all.filter((x) => p.body.includes(`/blog/${x.id}/`)), ...all])].filter((x) => x.id !== p.id).slice(0, 3);
 const link = wa(`Hello Advocate Bade, I read the article "${d.short}" and would like to discuss a matter.`);
-const schema = [{ '@type': 'BlogPosting', '@id': u(path + '#post'), headline: d.title, description: d.desc, datePublished: iso, dateModified: iso, inLanguage: 'en-IN', image: u('/img/og.jpg'), articleSection: m.short, wordCount: p.body.split(/\s+/).length, author: { '@id': u('/#office') }, publisher: { '@id': u('/#office') }, mainEntityOfPage: { '@id': u(path) }, isPartOf: { '@id': u('/blog/#blog') }, ...(d.sources.length && { citation: d.sources.map((s) => s[1]) }) }];
+const schema = [{ '@type': 'BlogPosting', '@id': u(path + '#post'), headline: d.title, description: d.desc, datePublished: iso, dateModified: (d.updated || d.date).toISOString().slice(0, 10), inLanguage: 'en-IN', image: u('/img/og.jpg'), articleSection: m.short, wordCount: p.body.split(/\s+/).length, author: { '@id': u('/#office') }, publisher: { '@id': u('/#office') }, mainEntityOfPage: { '@id': u(path) }, isPartOf: { '@id': u('/blog/#blog') }, ...(d.sources.length && { citation: d.sources.map((s) => s[1]) }) }];
 ---
 <Base title={d.metaTitle} desc={d.desc} crumbs={crumbs} schema={schema} waLink={link} type="article">
   <PageTop title={d.title} crumbs={crumbs} scene={d.matter}><p class="answer">{d.desc}</p>
-    <p class="meta">Published by the office of <a href="/about/">Advocate {site.name}</a> on <time datetime={iso}>{day(d.date)}</time>. {minutes(p)} min read. Topic: <a href={`/practice/${m.slug}/`}>{m.short}</a></p></PageTop>
+    <p class="meta">Published by the office of <a href="/about/">Advocate {site.name}</a> on <time datetime={iso}>{day(d.date)}</time>{d.updated && `, updated on ${day(d.updated)}`}. {minutes(p)} min read. Topic: <a href={`/practice/${m.slug}/`}>{m.short}</a></p></PageTop>
   <div class="wrap body-grid">
     <article class="prose"><Content />
       {d.sources.length > 0 && <><h2 id="sources">Sources</h2><ul class="src">{d.sources.map(([t, h]) => <li><a href={h} target="_blank" rel="noopener">{t}</a></li>)}</ul></>}
-      <p class="small">General information on the law as on {day(d.date)}, not advice on your case. The law changes, and small facts can change the answer.</p></article>
+      <p class="small">General information on the law as on {day(d.updated || d.date)}, not advice on your case. The law changes, and small facts can change the answer.</p></article>
     <aside class="side"><nav aria-labelledby="toc"><h2 id="toc">On this page</h2><ul>{headings.filter((h) => h.depth === 2).map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul></nav>
       <div class="panel"><h2>{m.short}</h2><p>Time limits, papers to bring and common questions.</p><a class="btn" href={`/practice/${m.slug}/`}>Open the full page</a>{d.tool && <a class="btn alt" href={d.tool[1]}>{d.tool[0]}</a>}</div></aside>
   </div>
-  <section class="sec soft"><div class="wrap"><div class="head"><h2>Read next</h2><a class="more" href="/blog/">All articles</a></div><PostList items={rel} look="three" /></div></section>
+  <section class="sec soft"><div class="wrap"><div class="head"><h2>Read next</h2><a class="more" href="/blog/">All articles</a></div><PostList items={rel} look="plain" /></div></section>
 </Base>

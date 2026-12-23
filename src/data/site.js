@@ -17,9 +17,10 @@ export const site = {
   barAssociation: '',
   hours: '',
   // Date the legal information was last checked.
-  reviewed: '2026-12-22',
+  reviewed: '2026-12-23',
 };
 export const address = `${site.street}, ${site.city}, ${site.state} ${site.pin}`;
+export const addressMr = 'ऑफिस २०२, दुसरा मजला, एकबोटे हॉस्पिटल, कुशाभाऊ जेजुरीकर रोड, रेव्हेन्यू कॉलनी, पुणे ४११००५';
 export const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent('Ekbote Hospital, Kushabhau Jejurikar Road, Revenue Colony, Pune 411005')}`;
 export const wa = (text) => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
 export const waHello = wa('Hello Advocate Bade, I would like to discuss a legal matter.');

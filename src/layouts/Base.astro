@@ -6,7 +6,7 @@ import serif from '../fonts/bade-serif-latin.woff2?url';
 import latin from '../fonts/bade-sans-latin.woff2?url';
 import { practice, tools } from '../data/nav.js';
 import { posts } from '../data/posts.js';
-import { site, address, directions, waHello } from '../data/site.js';
+import { site, address, addressMr, directions, waHello } from '../data/site.js';
 const { title, poster = false, desc, lang = 'en', schema = [], crumbs = [], alt, noindex = false, type = 'website', waLink = waHello } = Astro.props;
 const abs = (p) => new URL(p, Astro.site).href;
 const url = abs(Astro.url.pathname);
@@ -34,7 +34,7 @@ const latest = (await posts()).slice(0, 5);
   {alt && <><link rel="alternate" hreflang="en-IN" href={abs(alt.en)}><link rel="alternate" hreflang="mr-IN" href={abs(alt.mr)}><link rel="alternate" hreflang="x-default" href={abs(alt.en)}></>}
   <meta property="og:type" content={type}><meta property="og:title" content={title}><meta property="og:description" content={desc}><meta property="og:url" content={url}><meta property="og:image" content={abs('/img/og.jpg')}><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content={mr ? 'mr_IN' : 'en_IN'}><meta name="twitter:card" content="summary_large_image">
   <link rel="alternate" type="application/rss+xml" title="Law explained" href="/rss.xml">
-  <meta name="theme-color" content="#0e2a21"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0e2a21"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
   {poster && <><link rel="preload" as="image" href="/img/hall.webp" media="(min-aspect-ratio:1/1)" /><link rel="preload" as="image" href="/img/hall-m.webp" media="(max-aspect-ratio:1/1)" /></>}
   {poster && <link rel="preload" as="image" href="/img/arch.webp" imagesrcset="/img/arch-s.webp 430w, /img/arch.webp 860w" imagesizes="(max-width:860px) 60vw, 32rem">}
   <link rel="preload" href={serif} as="font" type="font/woff2" crossorigin>
@@ -56,25 +56,25 @@ const latest = (await posts()).slice(0, 5);
       {links.map(([h, n]) => <a class="gh" href={h}>{n}</a>)}<a class="gh" href={mr ? '/' : '/mr/'} lang={mr ? 'en' : 'mr'}>{mr ? 'English' : 'मराठी'}</a></div></details>
   </div></header>
   <main id="main"><slot /></main>
-  <section class="contact" id="contact"><div class="wrap">
-    <h2>{mr ? 'कार्यालयाशी संपर्क' : 'Speak to the office'}</h2>
+  <section class="contact" id="contact" aria-labelledby="ch"><div class="wrap">
+    <h2 id="ch">{mr ? 'कार्यालयाशी संपर्क' : 'Speak to the office'}</h2>
     <div class="contact-grid">
       <div><a class="big" href={`tel:${site.phone}`}>{site.phoneShown}</a>
         <div class="actions"><a class="btn" href={waLink} rel="noopener" target="_blank"><Icon n="chat" />WhatsApp</a><a class="btn alt" href={`tel:${site.phone}`}><Icon n="call" />{mr ? 'फोन करा' : 'Call'}</a></div></div>
-      <div><h3>{mr ? 'पत्ता' : 'Office'}</h3><address>{address}</address>{site.hours && <p>{site.hours}</p>}
+      <div><h3>{mr ? 'पत्ता' : 'Office'}</h3><address>{mr ? addressMr : address}</address>{site.hours && <p>{site.hours}</p>}
         <div class="actions"><a class="btn alt" href={directions} rel="noopener" target="_blank"><Icon n="pin" />{mr ? 'दिशा पाहा' : 'Get directions'}</a></div></div>
     </div></div></section>
   <footer><div class="wrap">
     <div class="cols">
       <nav aria-labelledby="f1"><h2 id="f1">{t('Practice areas', 'कार्यक्षेत्रे')}</h2><ul>{practice.map((x) => <li><a href={x.href}>{mr ? x.mr : x.name}</a></li>)}</ul></nav>
-      <nav aria-labelledby="f2"><h2 id="f2">{t('Articles', 'लेख')}</h2><ul>{latest.map((x) => <li><a href={`/blog/${x.id}/`}>{x.data.short}</a></li>)}<li><a href="/blog/">{t('All articles', 'सर्व लेख')}</a></li></ul></nav>
+      <nav aria-labelledby="f2"><h2 id="f2">{t('Articles', 'लेख')}</h2><ul>{latest.map((x) => <li><a href={`/blog/${x.id}/`} lang={mr ? 'en' : undefined} hreflang={mr ? 'en' : undefined}>{x.data.short}</a></li>)}<li><a href="/blog/">{t('All articles', 'सर्व लेख')}</a></li></ul></nav>
       <nav aria-labelledby="f3"><h2 id="f3">{t('Tools', 'साधने')}</h2><ul>{tools.map((x) => <li><a href={x.href}>{mr ? x.mr : x.name}</a></li>)}</ul></nav>
       <nav aria-labelledby="f4"><h2 id="f4">{t('Office', 'कार्यालय')}</h2><ul><li><a href="/about/">{t('About', 'परिचय')}</a></li><li><a href="/contact/">{t('Contact', 'संपर्क')}</a></li><li><a href={site.google} rel="noopener" target="_blank">Google</a></li><li><a href={site.linkedin} rel="me noopener" target="_blank">LinkedIn</a></li><li><a href={site.instagram} rel="me noopener" target="_blank">Instagram</a></li></ul></nav>
     </div>
-    <p>This website gives general information about Advocate Abhishek Bade and about the law. It is not legal advice, an advertisement or an invitation to engage. Reading it or sending a message does not create an advocate and client relationship. <a href="/disclaimer/">Disclaimer and privacy</a></p>
+    <p>{mr ? 'या संकेतस्थळावर अ‍ॅड. अभिषेक बडे आणि कायद्याविषयी सर्वसाधारण माहिती दिली आहे. ही माहिती कायदेशीर सल्ला, जाहिरात किंवा काम मिळवण्याचा प्रयत्न नाही. ती वाचल्याने किंवा संदेश पाठवल्याने वकील आणि पक्षकार असे नाते निर्माण होत नाही.' : 'This website gives general information about Advocate Abhishek Bade and about the law. It is not legal advice, an advertisement or an invitation to engage. Reading it or sending a message does not create an advocate and client relationship.'} <a href="/disclaimer/">{mr ? 'अस्वीकरण आणि गोपनीयता' : 'Disclaimer and privacy'}</a></p>
   </div></footer>
-  <a class="btn float" href={waLink} rel="noopener" target="_blank"><Icon n="chat" /><span class="sr">{mr ? 'व्हॉट्सअ‍ॅप' : 'WhatsApp the office'}</span></a>
-  <div class="bar"><a class="btn alt" href={`tel:${site.phone}`}><Icon n="call" />{mr ? 'फोन' : 'Call'}</a><a class="btn" href={waLink} rel="noopener" target="_blank"><Icon n="chat" />WhatsApp</a></div>
+  <aside aria-label={mr ? 'थेट संपर्क' : 'Quick contact'}><a class="btn float" href={waLink} rel="noopener" target="_blank"><Icon n="chat" /><span class="sr">{mr ? 'व्हॉट्सअ‍ॅप' : 'WhatsApp the office'}</span></a>
+  <div class="bar"><a class="btn alt" href={`tel:${site.phone}`}><Icon n="call" />{mr ? 'फोन' : 'Call'}</a><a class="btn" href={waLink} rel="noopener" target="_blank"><Icon n="chat" />WhatsApp</a></div></aside>
   <aside class="notice" aria-label="Notice" hidden><p>{mr ? 'बार कौन्सिलच्या नियमांनुसार वकिलांना जाहिरात करता येत नाही. ही माहिती तुम्ही स्वतःहून पाहत आहात; हा कायदेशीर सल्ला नाही.' : 'Bar Council rules do not allow advocates to advertise. You are reading this information at your own request, and it is not legal advice.'}</p><button class="btn" type="button">{mr ? 'समजले' : 'I understand'}</button></aside>
   <script>
     const n = document.querySelector<HTMLElement>('.notice')!;
