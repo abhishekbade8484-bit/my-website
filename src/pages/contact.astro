@@ -4,6 +4,11 @@ import PageTop from '../components/PageTop.astro';
 import { address, site } from '../data/site.js';
 ---
 <Base title="Contact Advocate Abhishek Bade | Revenue Colony, Pune" desc="Call or WhatsApp Advocate Abhishek Bade on 95187 07103, or visit Office 202, Second Floor, Ekbote Hospital, Revenue Colony, Pune 411005." crumbs={[['Contact', '/contact/']]}>
-  <PageTop title="Contact the office" crumbs={[['Contact', '/contact/']]} bg="/img/film/doors.webp"><p class="answer">Call for anything urgent. For everything else, a WhatsApp message with your name, the type of matter and any upcoming date is enough to begin. The office is at {address}.</p>
+  <PageTop title="Contact the office" crumbs={[['Contact', '/contact/']]} bg="/img/film/doors.webp"><p class="answer">Call for anything urgent. For everything else, a short WhatsApp message is enough to begin.</p>
     <div class="actions"><a class="btn" href="/#case-file">Prepare my case file first</a></div></PageTop>
+  <section class="sec"><div class="wrap three-up">
+    <div><h2>If it is urgent</h2><p>An arrest, or a date in the next few days, should not wait for a message. Call <a href={`tel:${site.phone}`}>{site.phoneShown}</a>.</p></div>
+    <div><h2>If you are writing</h2><p>Send your name, the type of matter and any upcoming date. Please leave confidential details out of the first message.</p></div>
+    <div><h2>If you are visiting</h2><p>{address}. Bring photo ID and <a href="/#case-file">the papers for your matter</a>.</p></div>
+  </div></section>
 </Base>

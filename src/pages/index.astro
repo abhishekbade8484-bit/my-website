@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import CaseFile from '../components/CaseFile.astro';
+import Scene from '../components/Scene.astro';
 import Finder from '../components/Finder.astro';
 import Faq from '../components/Faq.astro';
 import PostList from '../components/PostList.astro';
@@ -15,7 +16,8 @@ const faqs = [
   ['Does an old IPC case move to the BNS?', 'No. The Bharatiya Nyaya Sanhita applies to offences committed on or after 1 July 2024. An offence committed before that date is still dealt with under the Indian Penal Code.'],
   ['What will the case cost?', 'It depends on the court, the stage and the work involved, so it is discussed after the papers have been read. Ask for the fee and likely expenses before you decide.'],
 ];
-const latest = (await posts()).slice(0, 6);
+// The lead picture should not repeat the scene that is already open further up the page.
+const all = (await posts()).slice(0, 5), lead = all.find((p) => p.data.matter !== matters[0].slug), latest = [lead, ...all.filter((p) => p !== lead)];
 const schema = matters.map((m) => ({ '@type': 'Service', name: m.short, serviceType: m.short, url: new URL(`/practice/${m.slug}/`, Astro.site).href, provider: { '@id': new URL('/#office', Astro.site).href }, areaServed: 'Pune' }));
 ---
 <Base title="Advocate Abhishek Bade, Pune | District Court and High Court" desc="Advocate Abhishek Bade appears before the District and Sessions Court, Pune and the Bombay High Court. Prepare your case file, then call or WhatsApp the office." schema={schema} alt={{ en: '/', mr: '/mr/' }} poster>
@@ -38,34 +40,29 @@ const schema = matters.map((m) => ({ '@type': 'Service', name: m.short, serviceT
   </dl></section>
 
   <section class="scenes sec" id="matters"><div class="wrap">
-    <div class="head"><h2>What do you need help with?</h2><a class="more" href="/practice/">All practice areas<Icon n="arrow" /></a></div>
-    <div class="split"><div class="bg" aria-hidden="true">{['doors', 'side', 'hall', 'pan', 'scales', 'corridor'].map((n, i) => <img src={`/img/film/${n}.webp`} class={i ? '' : 'on'} alt="" loading="lazy" width="1280" height="720" />)}</div>
-    <ul class="matters">{matters.map((m) => <li><a href={`/practice/${m.slug}/`}><h3>{m.short}</h3><p>{m.says}</p><Icon n="arrow" /></a></li>)}</ul></div>
+    <div class="head"><h2>What do you need help with?</h2><a class="more" href="/practice/">All practice areas</a></div>
+    <div class="split"><div class="bg" aria-hidden="true">{matters.map((m, i) => <Scene slug={m.slug} wide={55} class={i ? '' : 'on'} style={`--vt:scene-${m.slug}`} />)}</div>
+    <div class="matters">{matters.map((m, i) => <details class="fold" name="matter" open={!i}><summary><h3>{m.short}</h3><p>{m.says}</p><Icon n="plus" /></summary><div class="in"><Scene slug={m.slug} /><p>{m.first}</p><a class="go" href={`/practice/${m.slug}/`}>{m.link}</a></div></details>)}</div></div>
   </div></section>
 
   <CaseFile />
 
-  <section class="desk"><div class="plate"><img src="/img/desk.webp" width="1536" height="1024" loading="lazy" alt="Portrait of Advocate Abhishek Bade in court dress at a desk" /><h2 class="wrap">What happens at the first meeting</h2></div>
-    <div class="wrap"><ol class="meet row">
+  <section class="green meeting"><img src="/img/desk.webp" width="1536" height="1024" loading="lazy" alt="Portrait of Advocate Abhishek Bade in court dress at a desk" />
+    <div><h2>What happens at the first meeting</h2><ol class="meet">
       <li><h3>You explain what happened</h3><p>Begin wherever you like. Bring a relative if that makes it easier.</p></li>
       <li><h3>The papers are read</h3><p>Dates, notices and orders come first, because time limits decide what is still possible.</p></li>
       <li><h3>You hear the options</h3><p>What can be done, in which court, what it involves and what it may cost. Then you decide.</p></li>
-    </ol></div></section>
+    </ol><a class="btn alt" href="/about/">About Abhishek Bade</a></div></section>
 
   <section class="codes sec" id="ipc-to-bns"><div class="wrap">
-    <div class="head"><h2>Find the new section number</h2><a class="more" href="/tools/">All tools<Icon n="arrow" /></a></div>
+    <div class="head"><h2>Find the new section number</h2><a class="more" href="/tools/">All tools</a></div>
     <p class="lede">On 1 July 2024 the IPC became the BNS and the CrPC became the BNSS. Look up the section written on your papers.</p>
     <Finder />
     <p><a href="/ipc-to-bns/">See the full list of common sections</a></p>
   </div></section>
 
-  <section class="poster"><img src="/img/poster.webp" width="1920" height="1080" loading="lazy" alt="Portrait of Advocate Abhishek Bade in court dress" />
-    <div class="wrap"><h2>About Abhishek Bade</h2>
-      <p class="lede">Abhishek Bade practises from Revenue Colony, Pune. He appears before the District and Sessions Court, Pune and the Bombay High Court.</p>
-      <a class="btn" href="/about/">Read his profile</a></div></section>
+  <section class="sec soft"><div class="wrap"><div class="head"><h2>Law explained</h2><a class="more" href="/blog/">All articles</a></div><PostList items={latest} look="first" /></div></section>
 
-  <section class="sec"><div class="wrap"><div class="head"><h2>Law explained</h2><a class="more" href="/blog/">All articles<Icon n="arrow" /></a></div><PostList items={latest} /></div></section>
-
-  <section class="sec soft"><div class="wrap faq"><h2>Common questions</h2><Faq items={faqs} /></div></section>
+  <section class="sec"><div class="wrap faq"><h2>Common questions</h2><Faq items={faqs} /></div></section>
 </Base>
 <script>import '../scripts/home.js';</script>

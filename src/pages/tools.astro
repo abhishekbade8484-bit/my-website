@@ -8,5 +8,5 @@ const more = { '/#case-file': 'Useful before a first call or visit. Nothing leav
 ---
 <Base title="Free Legal Tools for Pune | Advocate Abhishek Bade" desc="Three free tools: prepare a case file for your first meeting, find the BNS number of an old IPC section, and work out cheque bounce dates." crumbs={crumbs}>
   <PageTop title="Tools you can use now" crumbs={crumbs} bg="/img/film/pan.webp"><p class="answer">Free to use, with no sign-up. What you enter stays in your browser.</p></PageTop>
-  <section class="sec"><div class="wrap"><ul class="areas">{tools.map((t) => <li><div><h2><a href={t.href}>{t.name}<Icon n="arrow" /></a></h2></div><div><p>{t.text}</p><p>{more[t.href]}</p></div></li>)}</ul></div></section>
+  <section class="sec"><div class="wrap"><ul class="areas">{tools.map((t) => <li><div><h2><a href={t.href}>{t.name}</a></h2></div><div><p>{t.text}</p><p>{more[t.href]}</p></div></li>)}</ul></div></section>
 </Base>

@@ -1,15 +1,14 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageTop from '../../components/PageTop.astro';
-import PostList from '../../components/PostList.astro';
-import Icon from '../../components/Icon.astro';
+import Scene from '../../components/Scene.astro';
 import { matters } from '../../data/matters.js';
 import { posts } from '../../data/posts.js';
 const crumbs = [['Practice areas', '/practice/']], all = await posts();
 ---
 <Base title="Practice Areas | Advocate Abhishek Bade, Pune" desc="Criminal and bail, property, family, cheque bounce, consumer and employment matters in Pune: what each one involves, time limits and papers to bring." crumbs={crumbs}>
   <PageTop title="Practice areas" crumbs={crumbs} bg="/img/film/corridor.webp"><p class="answer">Choose the area closest to your situation. Each page explains the first steps, the time limits, the papers to bring and the questions people ask most.</p></PageTop>
-  <section class="sec"><div class="wrap"><ul class="areas">{matters.map((m) => { const rel = all.filter((p) => p.data.matter === m.slug).slice(0, 2); return <li>
-    <div><h2><a href={`/practice/${m.slug}/`}>{m.short}<Icon n="arrow" /></a></h2><p class="says">“{m.says}”</p></div>
-    <div><p>{m.desc}</p>{rel.length > 0 && <ul class="links">{rel.map((p) => <li><a href={`/blog/${p.id}/`}>{p.data.short}</a></li>)}</ul>}</div></li>; })}</ul></div></section>
+  <section class="sec"><div class="wrap"><ul class="set">{matters.map((m) => { const rel = all.filter((p) => p.data.matter === m.slug).slice(0, 2); return <li>
+    <a class="pix" href={`/practice/${m.slug}/`} tabindex="-1" aria-hidden="true"><Scene slug={m.slug} style={`view-transition-name:scene-${m.slug}`} /></a>
+    <h2><a href={`/practice/${m.slug}/`}>{m.short}</a></h2><p>{m.first}</p>{rel.length > 0 && <ul>{rel.map((p) => <li><a href={`/blog/${p.id}/`}>{p.data.short}</a></li>)}</ul>}</li>; })}</ul></div></section>
 </Base>

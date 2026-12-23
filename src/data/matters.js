@@ -1,6 +1,6 @@
 export const matters = [
   {
-    slug: 'criminal-bail', short: 'Criminal and bail', says: 'The police have called me',
+    slug: 'criminal-bail', first: 'Find out the FIR number, the police station and the sections applied. They decide whether bail is a right and which court hears you.', link: 'Bail, arrest and police notices', short: 'Criminal and bail', says: 'The police have called me',
     mr: 'फौजदारी आणि जामीन', title: 'Criminal and bail matters in Pune',
     metaTitle: 'Bail and Criminal Advocate in Pune | Abhishek Bade',
     desc: 'What to do after an FIR, a police notice or an arrest in Pune: types of bail under the BNSS, documents to carry and how to reach Advocate Abhishek Bade.',
@@ -17,7 +17,7 @@ export const matters = [
     ],
   },
   {
-    slug: 'property-civil', short: 'Property and civil', says: 'There is a dispute over my property',
+    slug: 'property-civil', first: 'Collect the title deeds, the latest 7/12 extract or property card, and Index II. If a sale or construction is about to happen, ask about an injunction at once.', link: 'Property papers and civil suits', short: 'Property and civil', says: 'There is a dispute over my property',
     mr: 'मालमत्ता आणि दिवाणी', title: 'Property and civil disputes in Pune',
     metaTitle: 'Property and Civil Advocate in Pune | Abhishek Bade',
     desc: 'Property, partition, possession and civil disputes in Pune: papers to collect, time limits and how an injunction works, explained by Advocate Abhishek Bade.',
@@ -34,7 +34,7 @@ export const matters = [
     ],
   },
   {
-    slug: 'family-divorce', short: 'Family and divorce', says: 'My marriage is in trouble',
+    slug: 'family-divorce', first: 'Divorce is by mutual consent or contested. Maintenance and custody can be decided alongside it.', link: 'Divorce, maintenance and custody', short: 'Family and divorce', says: 'My marriage is in trouble',
     mr: 'कौटुंबिक आणि घटस्फोट', title: 'Family and divorce matters in Pune',
     metaTitle: 'Divorce and Family Advocate in Pune | Abhishek Bade',
     desc: 'Divorce, maintenance, child custody and domestic violence matters in Pune: how mutual consent works, papers to carry and how to speak to Advocate Abhishek Bade.',
@@ -51,7 +51,7 @@ export const matters = [
     ],
   },
   {
-    slug: 'cheque-bounce', short: 'Cheque bounce and recovery', says: 'A cheque has bounced',
+    slug: 'cheque-bounce', first: 'The demand notice must go out within 30 days of the bank informing you. Every later date runs from that notice.', link: 'Cheque bounce dates and papers', short: 'Cheque bounce and recovery', says: 'A cheque has bounced',
     mr: 'चेक बाऊन्स आणि वसुली', title: 'Cheque bounce and money recovery in Pune',
     metaTitle: 'Cheque Bounce Advocate in Pune, with Date Calculator',
     desc: 'Section 138 cheque bounce matters in Pune. Work out your notice and complaint dates with a free calculator, and see which papers to keep.',
@@ -69,7 +69,7 @@ export const matters = [
     ],
   },
   {
-    slug: 'consumer', short: 'Consumer complaints', says: 'A company will not refund me',
+    slug: 'consumer', first: 'A complaint must normally be filed within two years. You may file where you live or work.', link: 'Where and how to complain', short: 'Consumer complaints', says: 'A company will not refund me',
     mr: 'ग्राहक तक्रार', title: 'Consumer complaints in Pune',
     metaTitle: 'Consumer Complaint Advocate in Pune | Abhishek Bade',
     desc: 'Consumer complaints in Pune against sellers, builders, insurers and service providers: which commission to approach, the two-year limit and papers to keep.',
@@ -86,7 +86,7 @@ export const matters = [
     ],
   },
   {
-    slug: 'employment-contracts', short: 'Employment and contracts', says: 'My employer or a contract is the problem',
+    slug: 'employment-contracts', first: 'Keep copies of the offer letter, agreement and emails before your access ends. Do not sign a settlement under pressure.', link: 'Unpaid salary, exits and contracts', short: 'Employment and contracts', says: 'My employer or a contract is the problem',
     mr: 'नोकरी आणि करार', title: 'Employment and contract matters in Pune',
     metaTitle: 'Employment and Contract Advocate in Pune | Abhishek Bade',
     desc: 'Unpaid salary, termination, bonds, non-compete clauses and agreements in Pune: what to check before you sign, resign or reply to a notice.',

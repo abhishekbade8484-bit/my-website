@@ -8,15 +8,17 @@ const crumbs = [['Blog', '/blog/']], all = await posts(), used = matters.filter(
 const schema = [{ '@type': 'Blog', '@id': u('/blog/#blog'), name: 'Law explained', url: u('/blog/'), inLanguage: 'en-IN', publisher: { '@id': u('/#office') }, blogPost: all.map((p) => ({ '@type': 'BlogPosting', '@id': u(`/blog/${p.id}/#post`), headline: p.data.title, url: u(`/blog/${p.id}/`) })) }];
 ---
 <Base title="Legal Blog: Bail, Property, Divorce, Cheque Bounce | Pune" desc="Plain articles on police notices, anticipatory bail, cheque bounce dates, divorce, property papers, consumer complaints and unpaid salary, for readers in Pune." crumbs={crumbs} schema={schema}>
-  <PageTop title="Law explained, in plain words" crumbs={crumbs} bg="/img/film/side.webp"><p class="answer">Short articles on the questions people ask first: which date matters, what a paper means and where to go next.</p></PageTop>
+  <PageTop title="Law explained, in plain words" crumbs={crumbs}><p class="answer">Short articles on the questions people ask first: which date matters, what a paper means and where to go next.</p></PageTop>
   <section class="sec"><div class="wrap">
-    <div class="filter" role="group" aria-label="Show articles about" hidden><button type="button" data-f="" aria-pressed="true">All</button>{used.map((m) => <button type="button" data-f={m.slug} aria-pressed="false">{m.short}</button>)}</div>
+    <div class="filter" role="group" aria-label="Show articles about" hidden><i aria-hidden="true"></i><button type="button" data-f="" aria-pressed="true">All</button>{used.map((m) => <button type="button" data-f={m.slug} aria-pressed="false">{m.short}</button>)}</div>
     <PostList items={all} h="h2" /><p class="sr" aria-live="polite" data-n></p>
   </div></section>
 </Base>
 <script>
   const box = document.querySelector<HTMLElement>('.filter')!, bs = [...box.querySelectorAll('button')], li = [...document.querySelectorAll<HTMLElement>('.posts li')]; box.hidden = false;
-  const set = (f: string) => { let n = 0; bs.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.f === f))); li.forEach((l) => { l.hidden = !!f && l.dataset.m !== f; if (!l.hidden) n++; }); document.querySelector('[data-n]')!.textContent = `${n} articles shown`; };
+  const pill = () => { const b = bs.find((x) => x.getAttribute('aria-pressed') === 'true')!; box.style.setProperty('--x', b.offsetLeft + 'px'); box.style.setProperty('--w', b.offsetWidth + 'px'); b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); };
+  document.fonts.ready.then(() => { const b = bs.find((x) => x.getAttribute('aria-pressed') === 'true')!; box.style.setProperty('--x', b.offsetLeft + 'px'); box.style.setProperty('--w', b.offsetWidth + 'px'); });
+  const set = (f: string) => { let n = 0; bs.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.f === f))); pill(); li.forEach((l) => { l.hidden = !!f && l.dataset.m !== f; if (!l.hidden) n++; }); document.querySelector('[data-n]')!.textContent = `${n} articles shown`; };
   bs.forEach((b) => (b.onclick = () => { set(b.dataset.f!); history.replaceState(null, '', b.dataset.f ? `#${b.dataset.f}` : location.pathname); }));
   const h = location.hash.slice(1); if (bs.some((b) => b.dataset.f === h && h)) set(h);
 </script>

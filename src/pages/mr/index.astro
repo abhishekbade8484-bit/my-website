@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import PageTop from '../../components/PageTop.astro';
 import Icon from '../../components/Icon.astro';
+import Scene from '../../components/Scene.astro';
 import Faq from '../../components/Faq.astro';
 import { matters } from '../../data/matters.js';
 import { site, wa } from '../../data/site.js';
@@ -13,6 +14,6 @@ const faqs = [['कार्यालय कोठे आहे?', 'ऑफिस
   <PageTop title="अ‍ॅड. अभिषेक बडे, पुणे" bg="/img/film/hall.webp"><p class="answer">जिल्हा व सत्र न्यायालय, पुणे आणि मुंबई उच्च न्यायालय येथे वकिली. तुमची अडचण तुमच्या शब्दांत सांगा; कागदपत्रे पाहून पुढचे पर्याय समजावून सांगितले जातील.</p>
     <div class="actions"><a class="btn" href={link} target="_blank" rel="noopener"><Icon n="chat" />व्हॉट्सअ‍ॅप करा</a><a class="btn alt" href={`tel:${site.phone}`}><Icon n="call" />फोन करा</a></div></PageTop>
   <section class="sec"><div class="wrap"><div class="head"><h2>काय झाले आहे?</h2><p class="lede">सविस्तर माहिती इंग्रजीत आहे. अधिक माहितीसाठी थेट फोन करा.</p></div>
-    <ul class="matters">{matters.map((m, i) => <li><a href={`/practice/${m.slug}/`} hreflang="en"><h3>{m.mr}</h3><p>{says[i]}</p><Icon n="arrow" /></a></li>)}</ul></div></section>
+    <ul class="set">{matters.map((m, i) => <li><a class="pix" href={`/practice/${m.slug}/`} tabindex="-1" aria-hidden="true"><Scene slug={m.slug} style={`view-transition-name:scene-${m.slug}`} /></a><h2><a href={`/practice/${m.slug}/`} hreflang="en">{m.mr}</a></h2><p>{says[i]}</p></li>)}</ul></div></section>
   <section class="sec soft"><div class="wrap faq"><h2>नेहमीचे प्रश्न</h2><Faq items={faqs} /></div></section>
 </Base>

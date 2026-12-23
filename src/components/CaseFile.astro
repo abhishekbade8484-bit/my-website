@@ -9,13 +9,14 @@ const data = matters.map((m) => ({ s: m.slug, n: m.short, d: m.docs }));
   <div>
     <h2>Prepare your case file before we speak</h2>
     <p class="lede">Answer three questions. You get a list of papers to carry and a message ready to send. Nothing leaves your phone until you press send in WhatsApp.</p>
-    <form id="cf" onsubmit="return false">
+    <form id="cf" onsubmit="return false"><div class="step-top" hidden><span aria-live="polite">Question 1 of 3</span><i aria-hidden="true"></i></div><div class="qs">
       <fieldset class="q"><legend>What is it about?</legend><div class="opts">{matters.map((m) => <label><input type="radio" name="m" value={m.slug} /><span>{m.short}</span></label>)}</div></fieldset>
       <fieldset class="q"><legend>Where does it stand?</legend><div class="opts">{stages.map(([v, t]) => <label><input type="radio" name="s" value={v} /><span>{t}</span></label>)}</div></fieldset>
       <fieldset class="q"><legend>Is there a date coming up?</legend>
         <label for="cfd">Hearing, reply or police station date, if any</label><input class="field" type="date" id="cfd" />
         <label for="cfn" style="display:block;margin-top:1rem">Your name (optional)</label><input class="field" id="cfn" autocomplete="name" maxlength="60" />
-      </fieldset>
+      </fieldset></div>
+      <div class="actions" data-nav hidden><button class="btn alt" type="button" data-back>Back</button><button class="btn" type="button" data-next>Next question</button></div>
     </form>
   </div>
   <div class="docket" id="docket" aria-live="polite">
@@ -51,7 +52,15 @@ const data = matters.map((m) => ({ s: m.slug, n: m.short, d: m.docs }));
     k.classList.toggle('done', !!(m && s));
   }
   f.addEventListener('input', draw); $('[data-p]').onclick = () => print();
-  const pick = (v: string | null) => { const r = v && f.querySelector<HTMLInputElement>(`input[name=m][value="${CSS.escape(v)}"]`); if (r) { r.checked = true; draw(); } };
+  // One question at a time. A tap on an answer moves on; the keyboard uses the buttons, so arrow keys can still browse.
+  const qs = [...f.querySelectorAll<HTMLElement>('.q')], top = f.querySelector<HTMLElement>('.step-top')!, nav = f.querySelector<HTMLElement>('[data-nav]')!;
+  const back = nav.querySelector<HTMLButtonElement>('[data-back]')!, next = nav.querySelector<HTMLButtonElement>('[data-next]')!; let at = 0;
+  const go = (i: number) => { at = Math.max(0, Math.min(2, i)); qs.forEach((q, j) => { q.classList.toggle('now', j === at); q.classList.toggle('past', j < at); });
+    top.querySelector('span')!.textContent = `Question ${at + 1} of 3`; top.style.setProperty('--v', String((at + 1) / 3)); back.hidden = !at; next.textContent = at === 2 ? 'See my case file' : 'Next question'; };
+  f.classList.add('steps'); top.hidden = nav.hidden = false; go(0);
+  back.onclick = () => go(at - 1); next.onclick = () => (at === 2 ? k.scrollIntoView({ block: 'center' }) : go(at + 1));
+  f.addEventListener('click', (e) => { const t = e.target as HTMLInputElement; if (t.type === 'radio' && e.detail) setTimeout(() => go(at + 1), 180); });
+  const pick = (v: string | null) => { const r = v && f.querySelector<HTMLInputElement>(`input[name=m][value="${CSS.escape(v)}"]`); if (r) { r.checked = true; draw(); go(1); } };
   pick(new URLSearchParams(location.search).get('matter'));
   const a = document.querySelector<HTMLFormElement>('.ask');
   a?.addEventListener('submit', (e) => { e.preventDefault(); pick(new FormData(a).get('matter') as string); document.getElementById('case-file')!.scrollIntoView(); });

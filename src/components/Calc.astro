@@ -11,7 +11,8 @@
   const go = () => { const r = chequeDates(a.value, b.value); let h = '';
     if (r.notice) h += `<p>Send the demand notice by<br><strong>${f(r.notice)}</strong></p>`;
     if (r.pay) h += `<p>Time to pay ends on<br><strong>${f(r.pay)}</strong></p><p>File the complaint after that day, and by<br><strong>${f(r.file!)}</strong></p>`;
-    if (r.error) h = `<p>${r.error}</p>`;
+    if (r.error) h = `<p class="err">${r.error}</p>`;
+    b.setAttribute('aria-invalid', String(!!r.error)); b.classList.toggle('shake', !!r.error);
     o.innerHTML = h || 'Enter the first date to see the last day for sending notice.'; };
-  a.oninput = b.oninput = go;
+  a.oninput = b.oninput = go; b.addEventListener('animationend', () => b.classList.remove('shake'));
 </script>

@@ -1,17 +1,18 @@
 # Design
 
-**Idea:** a film opening, then a clear professional site. The home page starts with a walk down a sunlit corridor to brass scales. Everything after it is plain, light and easy to scan.
+**Idea:** one advocate's desk. The film walks in from the corridor; after it, every kind of case is an object on the same green leather desk under the same window light. The page around those pictures stays quiet.
 
 - **Film:** 80 ray-traced frames in `public/film/d` (wide) and `public/film/m` (phone), played by `src/scripts/home.js`. The set is imagined; never describe it as a real court. Rebuild it with `film/scene.py`, `film/grade.py` and `film/pack.py`.
-- **Colour:** white and cool grey `#f3f4f6` for reading, ink `#15171b`, near-black `#0c0a09` behind film and photographs. Amber `#f3ab4c` is for actions, `#8f4a00` for text links. No cream or paper colours: they made the site feel like a book.
-- **Type:** Mona Sans for English, Anek Devanagari for Marathi. No serif titles.
+- **Desk scenes:** `public/img/desk/<practice slug>.webp`, with a small `-s` copy. Made in 3D by `film/desk/` and used through `src/components/Scene.astro`. They are illustrations, not evidence or real papers.
+- **Colour:** leather green `#12352a` for headers, meeting and contact; white and `#eef1ec` for reading; ink `#14201b`; link green `#17583f`. Amber `#f3ab4c` is only for actions and step numbers.
+- **Type:** Bade Sans, a trimmed and renamed Mona Sans (see `src/fonts`), slightly wide and medium weight for headings, normal width for text. Anek Devanagari for Marathi. No serif titles, no very heavy or oversized type.
 - **Photographs:** portraits supplied by the advocate, colour graded to match the film. Do not caption the desk pictures as the real office.
-- **Motion:** the film, the "Ready" stamp, picture changes beside the practice list and slow pushes on photos. Still pictures with reduced motion.
-- **Avoid:** cards in rows, small labels above headings, gradient text, gavels, superlatives, results, testimonials and offers.
+- **Motion:** answers what a person does. Menus grow from their button, answers unfold, the topic marker slides, questions step sideways, a wrong date shakes, and a chosen scene travels into the page it opens. Three durations in `:root`: 150, 250 and 400 ms. No section fades in on scroll. Nothing moves with reduced motion.
+- **Avoid:** boxed cards in rows, small labels above headings, gradient text, arrows on links, gavels, superlatives, results, testimonials and offers.
 
 ## Structure
 
-- `/` film, practice areas, case file, first meeting, section finder, profile, articles, questions
+- `/` film, practice areas, case file, first meeting, section finder, articles, questions
 - `/practice/` and six practice pages, each linked to its articles, tools and papers
 - `/blog/` and articles, each linked to its practice page, sources and related articles
 - `/tools/`, `/ipc-to-bns/`, `/cheque-bounce-calculator/`

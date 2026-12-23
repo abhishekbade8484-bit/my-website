@@ -16,7 +16,7 @@ const link = wa(`Hello Advocate Bade, I read the article "${d.short}" and would 
 const schema = [{ '@type': 'BlogPosting', '@id': u(path + '#post'), headline: d.title, description: d.desc, datePublished: iso, dateModified: iso, inLanguage: 'en-IN', image: u('/img/og.jpg'), articleSection: m.short, wordCount: p.body.split(/\s+/).length, author: { '@id': u('/#office') }, publisher: { '@id': u('/#office') }, mainEntityOfPage: { '@id': u(path) }, isPartOf: { '@id': u('/blog/#blog') }, ...(d.sources.length && { citation: d.sources.map((s) => s[1]) }) }];
 ---
 <Base title={d.metaTitle} desc={d.desc} crumbs={crumbs} schema={schema} waLink={link} type="article">
-  <PageTop title={d.title} crumbs={crumbs}><p class="answer">{d.desc}</p>
+  <PageTop title={d.title} crumbs={crumbs} scene={d.matter}><p class="answer">{d.desc}</p>
     <p class="meta">Published by the office of <a href="/about/">Advocate {site.name}</a> on <time datetime={iso}>{day(d.date)}</time>. {minutes(p)} min read. Topic: <a href={`/practice/${m.slug}/`}>{m.short}</a></p></PageTop>
   <div class="wrap body-grid">
     <article class="prose"><Content />
@@ -25,5 +25,5 @@ const schema = [{ '@type': 'BlogPosting', '@id': u(path + '#post'), headline: d.
     <aside class="side"><nav aria-labelledby="toc"><h2 id="toc">On this page</h2><ul>{headings.filter((h) => h.depth === 2).map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul></nav>
       <div class="panel"><h2>{m.short}</h2><p>Time limits, papers to bring and common questions.</p><a class="btn" href={`/practice/${m.slug}/`}>Open the full page</a>{d.tool && <a class="btn alt" href={d.tool[1]}>{d.tool[0]}</a>}</div></aside>
   </div>
-  <section class="sec soft"><div class="wrap"><div class="head"><h2>Read next</h2><a class="more" href="/blog/">All articles<Icon n="arrow" /></a></div><PostList items={rel} /></div></section>
+  <section class="sec soft"><div class="wrap"><div class="head"><h2>Read next</h2><a class="more" href="/blog/">All articles</a></div><PostList items={rel} look="three" /></div></section>
 </Base>

@@ -1,10 +1,13 @@
 ---
-const { title, crumbs = [], bg, pos } = Astro.props;
+import Scene from './Scene.astro';
+const { title, crumbs = [], bg, pos, scene } = Astro.props;
 ---
-<section class:list={['page-top', bg && 'pic']}>
-  {bg && <img src={bg} alt="" width="1280" height="720" style={pos && `object-position:${pos}`} />}
+<section class:list={['page-top', (bg || scene) && 'pic']}>
   <div class="wrap">
-    {crumbs.length > 0 && <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/">Home</a></li>{crumbs.map(([n, h], i) => i === crumbs.length - 1 ? <li aria-current="page">{n}</li> : <li><a href={h}>{n}</a></li>)}</ol></nav>}
-    <h1>{title}</h1><slot />
+    <div class="txt">
+      {crumbs.length > 0 && <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/">Home</a></li>{crumbs.map(([n, h], i) => i === crumbs.length - 1 ? <li aria-current="page">{n}</li> : <li><a href={h}>{n}</a></li>)}</ol></nav>}
+      <h1>{title}</h1><slot />
+    </div>
+    {(bg || scene) && <div class="pix">{scene ? <Scene slug={scene} eager style={`view-transition-name:scene-${scene}`} /> : <img src={bg} alt="" width="1280" height="720" style={pos && `object-position:${pos}`} />}</div>}
   </div>
 </section>

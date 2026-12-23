@@ -1,0 +1,5 @@
+---
+// A practice-area still life. `wide` is the share of the window the picture fills on a large screen.
+const { slug, wide = 50, eager = false, ...rest } = Astro.props;
+---
+<img src={`/img/desk/${slug}.webp`} srcset={`/img/desk/${slug}-s.webp 640w, /img/desk/${slug}.webp 1500w`} sizes={`(max-width:900px) 100vw, ${wide}vw`} width="1500" height="1000" alt="" loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} {...rest} />

@@ -10,7 +10,6 @@ import { posts, day } from '../../data/posts.js';
 import { site, wa } from '../../data/site.js';
 export const getStaticPaths = () => matters.map((m) => ({ params: { slug: m.slug }, props: { m } }));
 const { m } = Astro.props;
-const bg = { 'criminal-bail': 'doors', 'property-civil': 'side', 'family-divorce': 'hall', 'cheque-bounce': 'pan', consumer: 'scales', 'employment-contracts': 'corridor' }[m.slug];
 const path = `/practice/${m.slug}/`, link = wa(`Hello Advocate Bade, I would like to discuss a matter.\nMatter: ${m.short}`);
 const schema = [{ '@type': 'Service', name: m.title, serviceType: m.short, description: m.desc, url: new URL(path, Astro.site).href, provider: { '@id': new URL('/#office', Astro.site).href }, areaServed: { '@type': 'City', name: 'Pune' } }];
 const id = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -20,7 +19,7 @@ const crumbs = [['Practice areas', '/practice/'], [m.short, path]];
 const toc = [...m.sections.map(([h]) => [id(h), h]), ...(m.calculator ? [['calculator', 'Work out your dates']] : []), ['papers', 'Papers to bring'], ['questions', 'Common questions'], ['articles', 'Related articles']];
 ---
 <Base title={m.metaTitle} desc={m.desc} schema={schema} crumbs={crumbs} waLink={link}>
-  <PageTop title={m.title} crumbs={crumbs} bg={`/img/film/${bg}.webp`}>
+  <PageTop title={m.title} crumbs={crumbs} scene={m.slug}>
     <div class="actions"><a class="btn" href={link} target="_blank" rel="noopener"><Icon n="chat" />WhatsApp the office</a><a class="btn alt" href={`tel:${site.phone}`}><Icon n="call" />Call {site.phoneShown}</a></div>
   </PageTop>
   <div class="wrap body-grid">
@@ -36,5 +35,5 @@ const toc = [...m.sections.map(([h]) => [id(h), h]), ...(m.calculator ? [['calcu
     <aside class="side"><nav aria-labelledby="toc"><h2 id="toc">On this page</h2><ul>{toc.map(([i, t]) => <li><a href={`#${i}`}>{t}</a></li>)}</ul></nav>
       <nav aria-labelledby="oth"><h2 id="oth">Other practice areas</h2><ul>{matters.filter((x) => x !== m).map((x) => <li><a href={`/practice/${x.slug}/`}>{x.short}</a></li>)}</ul></nav></aside>
   </div>
-  <section class="sec soft" id="articles"><div class="wrap"><div class="head"><h2>Related articles</h2><a class="more" href="/blog/">All articles<Icon n="arrow" /></a></div><PostList items={rel} /></div></section>
+  <section class="sec soft" id="articles"><div class="wrap"><div class="head"><h2>Related articles</h2><a class="more" href="/blog/">All articles</a></div><PostList items={rel} look={rel.length === 3 ? "three" : ""} /></div></section>
 </Base>
