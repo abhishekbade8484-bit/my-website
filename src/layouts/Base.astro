@@ -36,6 +36,7 @@ const latest = (await posts()).slice(0, 5);
   <link rel="alternate" type="application/rss+xml" title="Law explained" href="/rss.xml">
   <meta name="theme-color" content="#0e2a21"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
   {poster && <><link rel="preload" as="image" href="/film/d/00.webp" media="(min-aspect-ratio:1/1)" /><link rel="preload" as="image" href="/film/m/00.webp" media="(max-aspect-ratio:1/1)" /></>}
+  {poster && <link rel="preload" href="/img/doors.webp" as="image">}
   <link rel="preload" href={serif} as="font" type="font/woff2" crossorigin>
   <link rel="preload" href={latin} as="font" type="font/woff2" crossorigin>
   <script is:inline>document.documentElement.classList.add('js')</script>

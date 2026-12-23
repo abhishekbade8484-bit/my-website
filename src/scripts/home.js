@@ -33,6 +33,35 @@ function play() {
     .fromTo(l2, { autoAlpha: 0, y: 34 }, { autoAlpha: 1, y: 6, duration: 5, ease: 'expo.out' }, 43).to(l2, { y: -6, duration: 11 }, 48).to(l2, { autoAlpha: 0, y: -26, duration: 4, ease: 'power2.in' }, 59)
     .fromTo('.end', { autoAlpha: 0, y: 34 }, { autoAlpha: 1, y: 0, duration: 7, ease: 'expo.out' }, 88);
 
+  hero(tl);
+}
+
+// First screen only: dust in the light, and a lantern and slight tilt that follow the pointer.
+function hero(tl) {
+  const cv = $('.dust'), g = cv.getContext('2d'), arch = $('.arch'), born = performance.now(); let w, h, raf = 0, last = 0, ax, ay, aw;
+  const size = () => { const r = Math.min(devicePixelRatio, 1.5), s = stage.getBoundingClientRect(), a = arch.getBoundingClientRect(); w = s.width; h = s.height; cv.width = w * r; cv.height = h * r; g.setTransform(r, 0, 0, r, 0, 0); ax = a.left + a.width / 2; ay = a.top - s.top + a.height * .5; aw = a.width; };
+  size(); new ResizeObserver(size).observe(stage);
+  const dot = document.createElement('canvas'); dot.width = dot.height = 32; const d = dot.getContext('2d'), gr = d.createRadialGradient(16, 16, 0, 16, 16, 16); gr.addColorStop(0, 'rgba(255,226,170,1)'); gr.addColorStop(.35, 'rgba(255,205,130,.45)'); gr.addColorStop(1, 'rgba(255,190,110,0)'); d.fillStyle = gr; d.fillRect(0, 0, 32, 32);
+  const R = Math.random, n = w < 861 ? 34 : 80;
+  // Half the dust hangs in the hall, half is stirred up by the doors.
+  const P = Array.from({ length: n }, (_, i) => { const burst = i % 2, z = .35 + R() * .9; return { burst, z, x: burst ? ax + (R() - .5) * aw * .8 : R() * w, y: burst ? ay + (R() - .5) * aw * 1.1 : R() * h, vx: burst ? (R() - .5) * 190 : 0, vy: burst ? (R() - .6) * 90 : 0, p: R() * 6.3 }; });
+  const m = { x: 0, y: 0, tx: 0, ty: 0 };
+  const tick = (now) => {
+    raf = requestAnimationFrame(tick); const dt = Math.min((now - last) / 1000, .05), age = (now - born) / 1000; last = now; g.clearRect(0, 0, w, h); g.globalCompositeOperation = 'lighter';
+    for (const q of P) {
+      if (q.burst && age < .7) continue;
+      q.vx *= 1 - dt * .9; q.vy *= 1 - dt * .9; q.x += (q.vx + Math.sin(age * .35 + q.p) * 7 * q.z + 3) * dt; q.y += (q.vy - 5 * q.z + Math.cos(age * .3 + q.p) * 4) * dt;
+      if (q.y < -10) q.y = h + 8; if (q.x > w + 10) q.x = -8; if (q.x < -10) q.x = w + 8;
+      const near = Math.max(0, 1 - Math.hypot(q.x - ax, q.y - ay) / (aw * 1.5)), s = (3 + q.z * 5) * (1 + near * .3);
+      g.globalAlpha = Math.min(1, (q.burst ? age - .7 : age) * 1.2) * (.16 + near * .5) * (.6 + .4 * Math.sin(age * .9 + q.p)); g.drawImage(dot, q.x - m.x * 16 * q.z - s / 2, q.y - m.y * 10 * q.z - s / 2, s, s);
+    }
+    m.x += (m.tx - m.x) * Math.min(1, dt * 5); m.y += (m.ty - m.y) * Math.min(1, dt * 5);
+    if (Math.abs(m.tx - m.x) + Math.abs(m.ty - m.y) > .002) { arch.style.setProperty('--px', m.x.toFixed(3)); arch.style.setProperty('--py', m.y.toFixed(3)); stage.style.setProperty('--lx', (m.x * 50 + 50).toFixed(2)); stage.style.setProperty('--ly', (m.y * 50 + 50).toFixed(2)); }
+  };
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches) stage.addEventListener('pointermove', (e) => { m.tx = e.clientX / w * 2 - 1; m.ty = e.clientY / h * 2 - 1; }, { passive: true });
+  // Nothing runs once the film has started.
+  const run = () => { const on = tl.scrollTrigger.progress < .14 && !document.hidden; if (on && !raf) { last = performance.now(); raf = requestAnimationFrame(tick); } else if (!on && raf) { cancelAnimationFrame(raf); raf = 0; } cv.style.opacity = on ? 1 : 0; };
+  addEventListener('scroll', run, { passive: true }); document.addEventListener('visibilitychange', run); run();
 }
 gsap.matchMedia().add('(prefers-reduced-motion:no-preference)', play);
 
