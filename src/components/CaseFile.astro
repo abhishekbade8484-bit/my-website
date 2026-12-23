@@ -62,6 +62,4 @@ const data = matters.map((m) => ({ s: m.slug, n: m.short, d: m.docs }));
   f.addEventListener('click', (e) => { const t = e.target as HTMLInputElement; if (t.type === 'radio' && e.detail) setTimeout(() => go(at + 1), 180); });
   const pick = (v: string | null) => { const r = v && f.querySelector<HTMLInputElement>(`input[name=m][value="${CSS.escape(v)}"]`); if (r) { r.checked = true; draw(); go(1); } };
   pick(new URLSearchParams(location.search).get('matter'));
-  const a = document.querySelector<HTMLFormElement>('.ask');
-  a?.addEventListener('submit', (e) => { e.preventDefault(); pick(new FormData(a).get('matter') as string); document.getElementById('case-file')!.scrollIntoView(); });
 </script>

@@ -23,19 +23,14 @@ const all = (await posts()).slice(0, 5), lead = all.find((p) => p.data.matter !=
 const schema = matters.map((m) => ({ '@type': 'Service', name: m.short, serviceType: m.short, url: new URL(`/practice/${m.slug}/`, Astro.site).href, provider: { '@id': new URL('/#office', Astro.site).href }, areaServed: 'Pune' }));
 ---
 <Base title="Advocate Abhishek Bade, Pune | District Court and High Court" desc="Advocate Abhishek Bade appears before the District and Sessions Court, Pune and the Bombay High Court. Prepare your case file, then call or WhatsApp the office." schema={schema} alt={{ en: '/', mr: '/mr/' }} poster>
-  <section class="film"><div class="stage">
-    <picture><source media="(max-aspect-ratio:1/1)" srcset="/film/m/00.webp" /><img src="/film/d/00.webp" alt="" width="1280" height="720" fetchpriority="high" /></picture>
-    <div class="shot title"><div class="txt"><h1>Advocate in Pune for criminal, property and family matters</h1>
+  <section class="hero">
+    <picture><source media="(max-aspect-ratio:1/1)" srcset="/img/hall-m.webp" /><img src="/img/hall.webp" alt="" width="1280" height="720" fetchpriority="high" /></picture>
+    <div class="title"><div class="txt"><h1>Advocate in Pune for criminal, property and family matters</h1>
       <p class="say">A police call, a notice or a dispute at home is easier to face when you know which paper matters and which date comes next.</p>
       <div class="actions"><a class="btn m" href="#case-file">Prepare your case file</a><a class="btn" href={`tel:${site.phone}`}><Icon n="call" />Call {site.phoneShown}</a><a class="btn alt" href={waHello} target="_blank" rel="noopener"><Icon n="chat" />WhatsApp</a></div>
       <dl><div><dt>Courts</dt><dd>District and Sessions Court, Pune<br />Bombay High Court</dd></div><div><dt>Office</dt><dd>202, Ekbote Hospital<br />Revenue Colony, Pune</dd></div>{site.enrolment && <div><dt>Enrolment</dt><dd>{site.enrolment}</dd></div>}</dl></div>
       <Arch /></div>
-    <div class="shot line"><p>The walk to court can feel long.</p></div>
-    <div class="shot line r"><p>Know where you stand before the doors open.</p></div>
-    <div class="shot end"><form class="ask" action="/#case-file" method="get"><label for="hm">What do you need help with?</label>
-      <div class="ask-row"><select id="hm" name="matter">{matters.map((m) => <option value={m.slug}>{m.says}</option>)}</select><button class="btn" type="submit">Prepare my file</button></div></form></div>
-    <i class="bar-t" aria-hidden="true"></i>
-  </div></section>
+  </section>
 
   <section class="scenes sec" id="matters"><div class="wrap">
     <div class="head"><h2>What has happened?</h2><a class="more" href="/practice/">All practice areas</a></div>
@@ -70,4 +65,3 @@ const schema = matters.map((m) => ({ '@type': 'Service', name: m.short, serviceT
 
   <section class="sec"><div class="wrap faq"><h2>Common questions</h2><Faq items={faqs} /></div></section>
 </Base>
-<script>import '../scripts/home.js';</script>

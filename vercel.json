@@ -28,7 +28,7 @@
       ]
     },
     {
-      "source": "/(film|img)/(.*)",
+      "source": "/img/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

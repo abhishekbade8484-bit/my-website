@@ -35,7 +35,7 @@ const latest = (await posts()).slice(0, 5);
   <meta property="og:type" content={type}><meta property="og:title" content={title}><meta property="og:description" content={desc}><meta property="og:url" content={url}><meta property="og:image" content={abs('/img/og.jpg')}><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content={mr ? 'mr_IN' : 'en_IN'}><meta name="twitter:card" content="summary_large_image">
   <link rel="alternate" type="application/rss+xml" title="Law explained" href="/rss.xml">
   <meta name="theme-color" content="#0e2a21"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  {poster && <><link rel="preload" as="image" href="/film/d/00.webp" media="(min-aspect-ratio:1/1)" /><link rel="preload" as="image" href="/film/m/00.webp" media="(max-aspect-ratio:1/1)" /></>}
+  {poster && <><link rel="preload" as="image" href="/img/hall.webp" media="(min-aspect-ratio:1/1)" /><link rel="preload" as="image" href="/img/hall-m.webp" media="(max-aspect-ratio:1/1)" /></>}
   {poster && <link rel="preload" as="image" href="/img/arch.webp" imagesrcset="/img/arch-s.webp 430w, /img/arch.webp 860w" imagesizes="(max-width:860px) 60vw, 32rem">}
   <link rel="preload" href={serif} as="font" type="font/woff2" crossorigin>
   <link rel="preload" href={latin} as="font" type="font/woff2" crossorigin>
@@ -85,7 +85,7 @@ const latest = (await posts()).slice(0, 5);
     dd.forEach((d) => d.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) d.open = false; }));
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') dd.filter((d) => d.open).forEach((d) => { d.open = false; d.querySelector('summary')!.focus(); }); });
     document.addEventListener('click', (e) => dd.forEach((d) => { if (!d.contains(e.target as Node)) d.open = false; }));
-    const over = document.querySelector('.top.over'), film = document.querySelector('.film');
-    if (over && film) { const f = () => over.classList.toggle('solid', film.getBoundingClientRect().bottom < 80); addEventListener('scroll', f, { passive: true }); f(); }
+    const over = document.querySelector('.top.over');
+    if (over) { const f = () => over.classList.toggle('solid', scrollY > 24); addEventListener('scroll', f, { passive: true }); f(); }
   </script>
 </body></html>
